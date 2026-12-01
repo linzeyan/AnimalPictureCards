@@ -1,0 +1,78 @@
+import SwiftUI
+
+struct SettingsView: View {
+    @EnvironmentObject private var settings: PlaybackSettings
+    @Environment(\.dismiss) private var dismiss
+    let animals: [Animal]
+    let credits: [Credit]
+    @State private var showingCredits = false
+
+    var body: some View {
+        NavigationView {
+            List {
+                Section {
+                    ForEach($settings.steps) { $setting in
+                        Toggle(isOn: $setting.enabled) {
+                            Label(setting.step.label, systemImage: setting.step.symbol)
+                                .font(.system(size: 20, weight: .semibold, design: .rounded))
+                        }
+                        .frame(minHeight: 52)
+                        .accessibilityIdentifier("step-\(setting.step.rawValue)")
+                    }
+                    .onMove(perform: settings.move)
+                } header: {
+                    Text("點動物時播放")
+                } footer: {
+                    Text("拖曳右側把手調整順序，由上往下播放。全部關閉時只看不聽。")
+                }
+
+                Section {
+                    Toggle(isOn: $settings.opensCard) {
+                        Label("點動物時放大顯示", systemImage: "arrow.up.left.and.arrow.down.right")
+                            .font(.system(size: 20, weight: .semibold, design: .rounded))
+                    }
+                    .frame(minHeight: 52)
+                    .accessibilityIdentifier("opens-card")
+                } footer: {
+                    Text("關閉後點動物只播放聲音，不打開照片卡。")
+                }
+
+                // A Button, not a NavigationLink row: the list is held in edit mode for
+                // the drag handles, and rows of an editing list don't navigate.
+                Section {
+                    Button {
+                        showingCredits = true
+                    } label: {
+                        HStack {
+                            Text("照片與聲音來源").foregroundColor(.primary)
+                            Spacer()
+                            Image(systemName: "chevron.right").foregroundColor(.secondary)
+                        }
+                    }
+                    .accessibilityIdentifier("credits")
+                } footer: {
+                    Text("照片與叫聲來自 Wikimedia Commons，皆為公有領域或 CC 授權。")
+                }
+            }
+            .listStyle(.insetGrouped)
+            .background(
+                NavigationLink(isActive: $showingCredits) {
+                    CreditsView(animals: animals, credits: credits)
+                } label: {
+                    EmptyView()
+                }
+                .hidden()
+            )
+            // Always in edit mode so the drag handles show without an extra Edit tap.
+            .environment(\.editMode, .constant(.active))
+            .navigationTitle("設定")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("完成") { dismiss() }
+                }
+            }
+        }
+        .navigationViewStyle(.stack)
+    }
+}

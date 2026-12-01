@@ -1,0 +1,830 @@
+[
+ {
+  "id": "dog",
+  "kind": "photo",
+  "title": "Dülmen, Hausdülmen, Golden Retriever -- 2022 -- 6055.jpg",
+  "author": "Dietmar Rabich",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Hausd%C3%BClmen,_Golden_Retriever_--_2022_--_6055.jpg"
+ },
+ {
+  "id": "dog",
+  "kind": "sound",
+  "title": "Barking of a dog.ogg",
+  "author": "Amada44",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Barking_of_a_dog.ogg"
+ },
+ {
+  "id": "cat",
+  "kind": "photo",
+  "title": "Golden tabby and white kitten n01.jpg",
+  "author": "Marie-Lan Nguyen",
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:Golden_tabby_and_white_kitten_n01.jpg"
+ },
+ {
+  "id": "cat",
+  "kind": "sound",
+  "title": "Meow of a Siamese cat - freemaster2.wav",
+  "author": "freemaster2",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Meow_of_a_Siamese_cat_-_freemaster2.wav"
+ },
+ {
+  "id": "rabbit",
+  "kind": "photo",
+  "title": "Oryctolagus cuniculus Rcdo.jpg",
+  "author": "JM Ligero Loarte",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Oryctolagus_cuniculus_Rcdo.jpg"
+ },
+ {
+  "id": "mouse",
+  "kind": "photo",
+  "title": "Домовая мышь (Mus musculus), Москва.jpg",
+  "author": "Dion Art",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%BE%D0%BC%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D1%8B%D1%88%D1%8C_(Mus_musculus),_%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0.jpg"
+ },
+ {
+  "id": "fox",
+  "kind": "photo",
+  "title": "Portrait of a red fox in Rautas fjällurskog (4×3).jpg",
+  "author": "ClaudiaTen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_(4%C3%973).jpg"
+ },
+ {
+  "id": "fox",
+  "kind": "sound",
+  "title": "Vulpes vulpes, at Henclová, Slovakia XC108315.mp3",
+  "author": "Alexander Kurthy",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Vulpes_vulpes,_at_Henclov%C3%A1,_Slovakia_XC108315.mp3"
+ },
+ {
+  "id": "bear",
+  "kind": "photo",
+  "title": "2010-kodiak-bear-1.jpg",
+  "author": "Yathin S Krishnappa",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2010-kodiak-bear-1.jpg"
+ },
+ {
+  "id": "bear",
+  "kind": "sound",
+  "title": "Yellowstone sound library - Grizzly Bears Roar - 001.mp3",
+  "author": "NPS & MSU Acoustic Atlas / Jennifer Jerrett",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Yellowstone_sound_library_-_Grizzly_Bears_Roar_-_001.mp3"
+ },
+ {
+  "id": "panda",
+  "kind": "photo",
+  "title": "Grosser Panda.JPG",
+  "author": "J. Patrick Fischer",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Grosser_Panda.JPG"
+ },
+ {
+  "id": "panda",
+  "kind": "sound",
+  "title": "Giant panda twittering.ogg",
+  "author": "Myself",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Giant_panda_twittering.ogg"
+ },
+ {
+  "id": "koala",
+  "kind": "photo",
+  "title": "Koala climbing tree.jpg",
+  "author": "Diliff",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Koala_climbing_tree.jpg"
+ },
+ {
+  "id": "tiger",
+  "kind": "photo",
+  "title": "Bengal tiger (Panthera tigris tigris) female 3 crop.jpg",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bengal_tiger_(Panthera_tigris_tigris)_female_3_crop.jpg"
+ },
+ {
+  "id": "tiger",
+  "kind": "sound",
+  "title": "Tiger Mad.ogg",
+  "author": "Bilberryerer",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tiger_Mad.ogg"
+ },
+ {
+  "id": "lion",
+  "kind": "photo",
+  "title": "020 The lion king Snyggve in the Serengeti National Park Photo by Giles Laurent.jpg",
+  "author": "Giles Laurent",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg"
+ },
+ {
+  "id": "lion",
+  "kind": "sound",
+  "title": "Lion raring-sound1TamilNadu178.ogg",
+  "author": "த*உழவன்",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Lion_raring-sound1TamilNadu178.ogg"
+ },
+ {
+  "id": "cow",
+  "kind": "photo",
+  "title": "Cow (Fleckvieh breed) Oeschinensee Slaunger 2009-07-07.jpg",
+  "author": "Kim Hansen",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cow_(Fleckvieh_breed)_Oeschinensee_Slaunger_2009-07-07.jpg"
+ },
+ {
+  "id": "cow",
+  "kind": "sound",
+  "title": "Single Cow Moo.ogg",
+  "author": "MichaeltheFox8621",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Single_Cow_Moo.ogg"
+ },
+ {
+  "id": "pig",
+  "kind": "photo",
+  "title": "Pig farm Vampula 1.jpg",
+  "author": "kallerna",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pig_farm_Vampula_1.jpg"
+ },
+ {
+  "id": "pig",
+  "kind": "sound",
+  "title": "618483 foleyhaven piglet-squeal-01.flac",
+  "author": "Foleyhaven",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:618483_foleyhaven_piglet-squeal-01.flac"
+ },
+ {
+  "id": "frog",
+  "kind": "photo",
+  "title": "Red-eyed Leaf Frog (49661076226).jpg",
+  "author": "Charlie Jackson",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Red-eyed_Leaf_Frog_(49661076226).jpg"
+ },
+ {
+  "id": "frog",
+  "kind": "sound",
+  "title": "Single Frog Croak.oga",
+  "author": "MichaeltheFox8621",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Single_Frog_Croak.oga"
+ },
+ {
+  "id": "monkey",
+  "kind": "photo",
+  "title": "Ubud Monkey Family.jpg",
+  "author": "Deerpeter",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ubud_Monkey_Family.jpg"
+ },
+ {
+  "id": "monkey",
+  "kind": "sound",
+  "title": "Pant-hoot call made by a male chimpanzee.ogg",
+  "author": "Pawel Fedurek et al.",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pant-hoot_call_made_by_a_male_chimpanzee.ogg"
+ },
+ {
+  "id": "chicken",
+  "kind": "photo",
+  "title": "Male and female chicken sitting together.jpg",
+  "author": "Andrei Niemimäki from Turku, Finland",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Male_and_female_chicken_sitting_together.jpg"
+ },
+ {
+  "id": "chicken",
+  "kind": "sound",
+  "title": "Hen announcing shes lain an egg.ogg",
+  "author": "alys",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Hen_announcing_shes_lain_an_egg.ogg"
+ },
+ {
+  "id": "horse",
+  "kind": "photo",
+  "title": "Domestic horse at Suryachaur and the mountains in the back1.jpg",
+  "author": "Shadow Ayush",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Domestic_horse_at_Suryachaur_and_the_mountains_in_the_back1.jpg"
+ },
+ {
+  "id": "horse",
+  "kind": "sound",
+  "title": "Wiehern.ogg",
+  "author": "Hü.",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Wiehern.ogg"
+ },
+ {
+  "id": "zebra",
+  "kind": "photo",
+  "title": "Equus quagga burchellii - Etosha, 2014.jpg",
+  "author": "Yathin S Krishnappa",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Equus_quagga_burchellii_-_Etosha,_2014.jpg"
+ },
+ {
+  "id": "zebra",
+  "kind": "sound",
+  "title": "Grévys zebra (Sound Effects).ogg",
+  "author": "DiegoC472",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Gr%C3%A9vys_zebra_(Sound_Effects).ogg"
+ },
+ {
+  "id": "giraffe",
+  "kind": "photo",
+  "title": "Three giraffes 01.jpg",
+  "author": "Byrdyak",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Three_giraffes_01.jpg"
+ },
+ {
+  "id": "elephant",
+  "kind": "photo",
+  "title": "178 Male African bush elephant in Etosha National Park Photo by Giles Laurent.jpg",
+  "author": "Giles Laurent",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:178_Male_African_bush_elephant_in_Etosha_National_Park_Photo_by_Giles_Laurent.jpg"
+ },
+ {
+  "id": "elephant",
+  "kind": "sound",
+  "title": "Elephant voice - trumpeting.ogg",
+  "author": "தகவலுழவன்",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Elephant_voice_-_trumpeting.ogg"
+ },
+ {
+  "id": "hippo",
+  "kind": "photo",
+  "title": "Portrait Hippopotamus in the water.jpg",
+  "author": "Muhammad Mahdi Karim",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Portrait_Hippopotamus_in_the_water.jpg"
+ },
+ {
+  "id": "camel",
+  "kind": "photo",
+  "title": "Camelus dromedarius in Nuweiba.jpg",
+  "author": "Florian Prischl",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Camelus_dromedarius_in_Nuweiba.jpg"
+ },
+ {
+  "id": "kangaroo",
+  "kind": "photo",
+  "title": "Macropus giganteus - Brunkerville.jpg",
+  "author": "JJ Harrison (https://www.jjharrison.com.au/)",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Macropus_giganteus_-_Brunkerville.jpg"
+ },
+ {
+  "id": "sheep",
+  "kind": "photo",
+  "title": "Flock of sheep.jpg",
+  "author": "Keith Weller",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Flock_of_sheep.jpg"
+ },
+ {
+  "id": "sheep",
+  "kind": "sound",
+  "title": "Sheep bleating.ogg",
+  "author": "earthcalling",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Sheep_bleating.ogg"
+ },
+ {
+  "id": "snake",
+  "kind": "photo",
+  "title": "Trimeresurus sabahi fucatus, Banded pit viper - Takua Pa District, Phang-nga Province (46710893582).jpg",
+  "author": "Rushenb",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Trimeresurus_sabahi_fucatus,_Banded_pit_viper_-_Takua_Pa_District,_Phang-nga_Province_(46710893582).jpg"
+ },
+ {
+  "id": "whale",
+  "kind": "photo",
+  "title": "Humpback whale breaching off Cabo San Lucas.jpg",
+  "author": "Juan Cruzado Cortés",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Humpback_whale_breaching_off_Cabo_San_Lucas.jpg"
+ },
+ {
+  "id": "whale",
+  "kind": "sound",
+  "title": "Sound Effect Humpback Whale.ogg",
+  "author": "copyrighy free sound-effect",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sound_Effect_Humpback_Whale.ogg"
+ },
+ {
+  "id": "dolphin",
+  "kind": "photo",
+  "title": "Tursiops truncatus 01-cropped.jpg",
+  "author": "NASA",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Tursiops_truncatus_01-cropped.jpg"
+ },
+ {
+  "id": "dolphin",
+  "kind": "sound",
+  "title": "161691 felixblume dolphin-screaming-underwater-in-caribbean-sea-mexico.wav",
+  "author": "Felix Blume",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:161691_felixblume_dolphin-screaming-underwater-in-caribbean-sea-mexico.wav"
+ },
+ {
+  "id": "shark",
+  "kind": "photo",
+  "title": "White shark.jpg",
+  "author": "Pterantula (Terry Goss) at en.wikipedia",
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:White_shark.jpg"
+ },
+ {
+  "id": "octopus",
+  "kind": "photo",
+  "title": "Octopus2.jpg",
+  "author": "albert kok",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Octopus2.jpg"
+ },
+ {
+  "id": "squid",
+  "kind": "photo",
+  "title": "Sepioteuthis sepioidea (Caribbean Reef Squid).jpg",
+  "author": "Nhobgood Nick Hobgood",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sepioteuthis_sepioidea_(Caribbean_Reef_Squid).jpg"
+ },
+ {
+  "id": "crab",
+  "kind": "photo",
+  "title": "Cancer pagurus.jpg",
+  "author": "Hans Hillewaert",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cancer_pagurus.jpg"
+ },
+ {
+  "id": "lobster",
+  "kind": "photo",
+  "title": "KreeftbijDenOsse.jpg",
+  "author": "Bart Braun",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:KreeftbijDenOsse.jpg"
+ },
+ {
+  "id": "shrimp",
+  "kind": "photo",
+  "title": "Lysmata amboinensis Shrimp.jpg",
+  "author": "Lonnie Huffman",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lysmata_amboinensis_Shrimp.jpg"
+ },
+ {
+  "id": "tropicalfish",
+  "kind": "photo",
+  "title": "Amphiprion ocellaris (Clown anemonefish) by Nick Hobgood.jpg",
+  "author": "Nick Hobgood",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Amphiprion_ocellaris_(Clown_anemonefish)_by_Nick_Hobgood.jpg"
+ },
+ {
+  "id": "pufferfish",
+  "kind": "photo",
+  "title": "Pez globo (Arothron diadematus), mar Rojo, Egipto, 2023-04-17, DD 19.jpg",
+  "author": "Diego Delso",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pez_globo_(Arothron_diadematus),_mar_Rojo,_Egipto,_2023-04-17,_DD_19.jpg"
+ },
+ {
+  "id": "seal",
+  "kind": "photo",
+  "title": "Common seal (Phoca vitulina) 2.jpg",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Common_seal_(Phoca_vitulina)_2.jpg"
+ },
+ {
+  "id": "penguin",
+  "kind": "photo",
+  "title": "Aptenodytes forsteri -Snow Hill Island, Antarctica -adults and juvenile-8.jpg",
+  "author": "Ian Duffy from UK",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Aptenodytes_forsteri_-Snow_Hill_Island,_Antarctica_-adults_and_juvenile-8.jpg"
+ },
+ {
+  "id": "penguin",
+  "kind": "sound",
+  "title": "20091121 Little Penguin calls at St Kilda Breakwater.ogg",
+  "author": "Mikeybear",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:20091121_Little_Penguin_calls_at_St_Kilda_Breakwater.ogg"
+ },
+ {
+  "id": "jellyfish",
+  "kind": "photo",
+  "title": "Jelly cc11.jpg",
+  "author": "Dan90266",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Jelly_cc11.jpg"
+ },
+ {
+  "id": "seaotter",
+  "kind": "photo",
+  "title": "Sea Otter (Enhydra lutris) (25169790524) crop.jpg",
+  "author": "Marshal Hedin from San Diego",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sea_Otter_(Enhydra_lutris)_(25169790524)_crop.jpg"
+ },
+ {
+  "id": "seaturtle",
+  "kind": "photo",
+  "title": "Green sea turtle (Chelonia mydas) Moorea.jpg",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Green_sea_turtle_(Chelonia_mydas)_Moorea.jpg"
+ },
+ {
+  "id": "coral",
+  "kind": "photo",
+  "title": "Coral Outcrop Flynn Reef.jpg",
+  "author": "Toby Hudson",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Coral_Outcrop_Flynn_Reef.jpg"
+ },
+ {
+  "id": "oyster",
+  "kind": "photo",
+  "title": "Crassostrea gigas p1040848.jpg",
+  "author": "David Monniaux",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Crassostrea_gigas_p1040848.jpg"
+ },
+ {
+  "id": "conch",
+  "kind": "photo",
+  "title": "Queen Conch (Lobatus gigas).jpg",
+  "author": "Daniel Neal from Sacramento, CA, US",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Queen_Conch_(Lobatus_gigas).jpg"
+ },
+ {
+  "id": "bird",
+  "kind": "photo",
+  "title": "Tree Sparrow August 2007 Osaka Japan.jpg",
+  "author": "Laitche",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Tree_Sparrow_August_2007_Osaka_Japan.jpg"
+ },
+ {
+  "id": "bird",
+  "kind": "sound",
+  "title": "Passer montanus.ogg",
+  "author": "Vladimir Yu. Arkhipov, Arkhivov",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Passer_montanus.ogg"
+ },
+ {
+  "id": "eagle",
+  "kind": "photo",
+  "title": "Bald eagle about to fly in Alaska (2016).jpg",
+  "author": "Andy Morffew from Itchen Abbas, Hampshire, UK",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bald_eagle_about_to_fly_in_Alaska_(2016).jpg"
+ },
+ {
+  "id": "eagle",
+  "kind": "sound",
+  "title": "Bald Eagle Yellowstone National Park.ogg",
+  "author": "National Park Service",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Bald_Eagle_Yellowstone_National_Park.ogg"
+ },
+ {
+  "id": "duck",
+  "kind": "photo",
+  "title": "Anas platyrhynchos male female quadrat.jpg",
+  "author": "Richard Bartz",
+  "license": "CC BY-SA 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_male_female_quadrat.jpg"
+ },
+ {
+  "id": "duck",
+  "kind": "sound",
+  "title": "Anas platyrhynchos - Mallard - XC62258.ogg",
+  "author": "Jonathon Jongsma",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_-_Mallard_-_XC62258.ogg"
+ },
+ {
+  "id": "swan",
+  "kind": "photo",
+  "title": "CygneVaires.jpg",
+  "author": "Sanchezn",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:CygneVaires.jpg"
+ },
+ {
+  "id": "owl",
+  "kind": "photo",
+  "title": "Bubo bubo sibiricus - 01.JPG",
+  "author": "Carlos Delgado",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bubo_bubo_sibiricus_-_01.JPG"
+ },
+ {
+  "id": "owl",
+  "kind": "sound",
+  "title": "Strix aluco male.oga",
+  "author": "Vianney Bajart",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Strix_aluco_male.oga"
+ },
+ {
+  "id": "flamingo",
+  "kind": "photo",
+  "title": "American Flamingo JG.jpg",
+  "author": "JeffreyGammon",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:American_Flamingo_JG.jpg"
+ },
+ {
+  "id": "flamingo",
+  "kind": "sound",
+  "title": "Phoenicopterus roseus - Greater Flamingo XC432217.mp3",
+  "author": "Joost van Bruggen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Phoenicopterus_roseus_-_Greater_Flamingo_XC432217.mp3"
+ },
+ {
+  "id": "peacock",
+  "kind": "photo",
+  "title": "Indian peafowl (male).jpg",
+  "author": "Shuchismita Das",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Indian_peafowl_(male).jpg"
+ },
+ {
+  "id": "peacock",
+  "kind": "sound",
+  "title": "Pavo cristatus (call).ogg",
+  "author": "Ke4roh",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Pavo_cristatus_(call).ogg"
+ },
+ {
+  "id": "parrot",
+  "kind": "photo",
+  "title": "Scarlet macaw (Ara macao cyanopterus) Copan.jpg",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Scarlet_macaw_(Ara_macao_cyanopterus)_Copan.jpg"
+ },
+ {
+  "id": "parrot",
+  "kind": "sound",
+  "title": "Scarlet macaw 01.wav",
+  "author": "Ganesh Mohan T",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Scarlet_macaw_01.wav"
+ },
+ {
+  "id": "dove",
+  "kind": "photo",
+  "title": "Columba livia (Rock Dove, wild), Duncansby Head, Caithness, Scotland 1.jpg",
+  "author": "william_stephens",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Columba_livia_(Rock_Dove,_wild),_Duncansby_Head,_Caithness,_Scotland_1.jpg"
+ },
+ {
+  "id": "dove",
+  "kind": "sound",
+  "title": "Blue rock pigeon song recorded in May 2012 at Sangli.wav",
+  "author": "Sharadapte",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Blue_rock_pigeon_song_recorded_in_May_2012_at_Sangli.wav"
+ },
+ {
+  "id": "goose",
+  "kind": "photo",
+  "title": "Greylag Goose - St James's Park, London - Nov 2006.jpg",
+  "author": "Diliff",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Greylag_Goose_-_St_James%27s_Park,_London_-_Nov_2006.jpg"
+ },
+ {
+  "id": "goose",
+  "kind": "sound",
+  "title": "Anser anser - Greylag Goose XC518305.mp3",
+  "author": "Jens Loose",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Anser_anser_-_Greylag_Goose_XC518305.mp3"
+ },
+ {
+  "id": "crow",
+  "kind": "photo",
+  "title": "Carrion crow 2022 04 05 05 02.jpg",
+  "author": "Alexis Lours",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Carrion_crow_2022_04_05_05_02.jpg"
+ },
+ {
+  "id": "crow",
+  "kind": "sound",
+  "title": "Corvus corone - Carrion Crow XC482407.mp3",
+  "author": "Marie-Lan Taÿ Pamart",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Corvus_corone_-_Carrion_Crow_XC482407.mp3"
+ },
+ {
+  "id": "bat",
+  "kind": "photo",
+  "title": "Rousettus aegyptiacus in Turkey 187450372.jpg",
+  "author": "Vsevolod Rudyi",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Rousettus_aegyptiacus_in_Turkey_187450372.jpg"
+ },
+ {
+  "id": "bee",
+  "kind": "photo",
+  "title": "Apis mellifera Western honey bee.jpg",
+  "author": "Andreas Trepte",
+  "license": "CC BY-SA 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:Apis_mellifera_Western_honey_bee.jpg"
+ },
+ {
+  "id": "bee",
+  "kind": "sound",
+  "title": "Bee buzzing sound (animal noises).opus",
+  "author": "Free Sounds Library User Spanac",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bee_buzzing_sound_(animal_noises).opus"
+ },
+ {
+  "id": "butterfly",
+  "kind": "photo",
+  "title": "Fesoj - Papilio machaon (by).jpg",
+  "author": "fesoj",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Fesoj_-_Papilio_machaon_(by).jpg"
+ },
+ {
+  "id": "ladybug",
+  "kind": "photo",
+  "title": "7-Spotted-Ladybug-Coccinella-septempunctata-sq1.jpg",
+  "author": "Dominik Stodulski",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:7-Spotted-Ladybug-Coccinella-septempunctata-sq1.jpg"
+ },
+ {
+  "id": "mosquito",
+  "kind": "photo",
+  "title": "Aedes Albopictus.jpg",
+  "author": "James Gathany/CDC",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Aedes_Albopictus.jpg"
+ },
+ {
+  "id": "mosquito",
+  "kind": "sound",
+  "title": "Mosquito attack.ogg",
+  "author": "Yesthatbruce",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Mosquito_attack.ogg"
+ },
+ {
+  "id": "fly",
+  "kind": "photo",
+  "title": "Common house fly, Musca domestica.jpg",
+  "author": "USDAgov",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Common_house_fly,_Musca_domestica.jpg"
+ },
+ {
+  "id": "fly",
+  "kind": "sound",
+  "title": "Zumbido de mosca doméstica.ogg",
+  "author": "Luisalvaz",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Zumbido_de_mosca_dom%C3%A9stica.ogg"
+ },
+ {
+  "id": "beetle",
+  "kind": "photo",
+  "title": "Xylotrupes socrates (Siamese rhinoceros beetle).jpg",
+  "author": "Basile Morin",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Xylotrupes_socrates_(Siamese_rhinoceros_beetle).jpg"
+ }
+]

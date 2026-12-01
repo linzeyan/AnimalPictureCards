@@ -1,0 +1,15 @@
+/docs
+
+# Animals.xcodeproj is generated from project.yml via `make generate` — not committed.
+Animals.xcodeproj/
+*.xcuserstate
+xcuserdata/
+DerivedData/
+build/
+# make screenshots: uploaded to App Store Connect, not kept in git.
+/screenshots/
+
+.DS_Store
+.vscode/
+.idea/
+__pycache__
