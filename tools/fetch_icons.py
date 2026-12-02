@@ -41,8 +41,8 @@ CATALOG = ROOT / "Animals" / "Resources" / "animals.json"
 OUT = ROOT / "Animals" / "Resources" / "Icons"
 DRAWN = ROOT / "tools" / "icons"
 # The flag of each voice's region, in PlaybackStep order after the call: zh-TW,
-# en-US, ja-JP, pt-BR. Must match PlaybackStep.iconFileName.
-FLAGS = ["🇹🇼", "🇺🇸", "🇯🇵", "🇧🇷"]
+# en-US, ja-JP, pt-BR, fr-FR, es-ES, ko-KR. Must match PlaybackStep.iconFileName.
+FLAGS = ["🇹🇼", "🇺🇸", "🇯🇵", "🇧🇷", "🇫🇷", "🇪🇸", "🇰🇷"]
 # Drawn button pictures that are not animals: the call switch's roaring lion.
 # Must match PlaybackStep.iconFileName.
 BUTTONS = ["roar"]

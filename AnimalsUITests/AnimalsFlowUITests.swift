@@ -31,9 +31,11 @@ final class AnimalsFlowUITests: XCTestCase {
         snap("\(prefix)-01-home")
 
         // Every header control must be on screen: a portrait iPad mini once had no room.
-        for label in ["全部", "農場", "野生", "海洋", "鳥類", "蟲蟲", "爬蟲兩棲", "動物叫聲", "中文", "English", "日本語", "Português", "設定"] {
+        for label in ["全部", "農場", "野生", "海洋", "鳥類", "蟲蟲", "爬蟲兩棲", "動物叫聲", "中文", "English", "設定"] {
             XCTAssertTrue(app.buttons[label].isHittable, "\(label) is off screen")
         }
+        // The other languages stay off the home screen until a parent shows them.
+        XCTAssertFalse(app.buttons["日本語"].exists)
 
         app.buttons["海洋"].tap()
         XCTAssertTrue(app.buttons["tile-whale"].waitForExistence(timeout: 3))
@@ -75,7 +77,18 @@ final class AnimalsFlowUITests: XCTestCase {
         app.buttons["設定"].tap()
         XCTAssertTrue(app.navigationBars["設定"].waitForExistence(timeout: 3))
         snap("landscape-06-settings")
+
+        // A parent shows French: it gets a switch on the home screen, already on.
+        app.buttons["show-french"].tap()
+        XCTAssertEqual(app.switches["step-french"].value as? String, "1")
+        snap("landscape-07-settings-french-shown")
         app.buttons["完成"].tap()
+        XCTAssertTrue(app.navigationBars["設定"].waitForNonExistence(timeout: 3))
+        let french = app.buttons["Français"]
+        XCTAssertTrue(french.waitForExistence(timeout: 3))
+        XCTAssertTrue(french.isHittable, "Français is off screen")
+        XCTAssertEqual(french.value as? String, "開")
+        snap("landscape-08-home-french")
     }
 
     /// With the card turned off, a tap only plays: the grid stays, nothing covers it.
@@ -84,7 +97,7 @@ final class AnimalsFlowUITests: XCTestCase {
         XCTAssertTrue(app.buttons["tile-dog"].waitForExistence(timeout: 10))
         app.buttons["設定"].tap()
         let toggle = app.switches["opens-card"]
-        XCTAssertTrue(toggle.waitForExistence(timeout: 3))
+        scrollSettings(to: toggle)
         toggle.switches.firstMatch.tap()
         snap("nocard-01-settings")
         app.buttons["完成"].tap()
@@ -101,9 +114,21 @@ final class AnimalsFlowUITests: XCTestCase {
         launch(.landscapeLeft)
         XCTAssertTrue(app.buttons["tile-dog"].waitForExistence(timeout: 10))
         app.buttons["設定"].tap()
-        app.buttons["credits"].tap()
+        let credits = app.buttons["credits"]
+        scrollSettings(to: credits)
+        credits.tap()
         XCTAssertTrue(app.navigationBars["照片與聲音來源"].waitForExistence(timeout: 3))
         snap("credits")
+    }
+
+    /// Eight language rows push the later sections below a landscape sheet's fold,
+    /// and a list only builds the rows on screen.
+    private func scrollSettings(to element: XCUIElement) {
+        XCTAssertTrue(app.navigationBars["設定"].waitForExistence(timeout: 3))
+        for _ in 0..<4 where !(element.exists && element.isHittable) {
+            app.swipeUp()
+        }
+        XCTAssertTrue(element.isHittable, "\(element) not reachable in Settings")
     }
 
     func testPortraitFlow() {

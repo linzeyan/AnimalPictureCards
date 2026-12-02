@@ -46,12 +46,30 @@ final class CatalogTests: XCTestCase {
 
     /// Japanese is written in kana: the synthesizer can misread kanji (鹿 as か or
     /// しか), and a child hears the wrong word with no text to correct it.
-    func testJapaneseAndPortugueseNamesAreSpeakable() throws {
+    /// Korean in Hangul only, for the same reason: a stray Hanja or Latin letter is
+    /// read out letter by letter or in the wrong language.
+    func testEverySpokenNameIsSpeakable() throws {
         let kana = try NSRegularExpression(pattern: "^[\\p{Hiragana}\\p{Katakana}ー]+$")
+        let hangul = try NSRegularExpression(pattern: "^[\\p{Hangul}]+$")
+        func matches(_ regex: NSRegularExpression, _ text: String) -> Bool {
+            regex.firstMatch(in: text, range: NSRange(text.startIndex..., in: text)) != nil
+        }
         for animal in animals {
-            let range = NSRange(animal.ja.startIndex..., in: animal.ja)
-            XCTAssertNotNil(kana.firstMatch(in: animal.ja, range: range), "\(animal.id): \(animal.ja)")
-            XCTAssertFalse(animal.pt.trimmingCharacters(in: .whitespaces).isEmpty, "\(animal.id): no Portuguese name")
+            XCTAssertTrue(matches(kana, animal.ja), "\(animal.id): \(animal.ja)")
+            XCTAssertTrue(matches(hangul, animal.ko), "\(animal.id): \(animal.ko)")
+            for (language, name) in [("pt", animal.pt), ("fr", animal.fr), ("es", animal.es)] {
+                XCTAssertFalse(name.trimmingCharacters(in: .whitespaces).isEmpty, "\(animal.id): no \(language) name")
+            }
+        }
+    }
+
+    /// Reported on 1.1.0: 「臭鼬中文講成秀右」. The zh-TW voice (美佳) reads 臭 as ㄒㄧㄡˋ,
+    /// even alone, so a child learns the wrong name for the skunk. Characters she is
+    /// known to misread must never reach her; the card still shows the real name.
+    func test_regression_fb20261202b_chineseVoiceNeverGetsAMisreadCharacter() {
+        let misread: Set<Character> = ["臭"]
+        for animal in animals {
+            XCTAssertTrue(misread.isDisjoint(with: animal.spokenZh), "\(animal.id): the voice would say 「\(animal.spokenZh)」 wrong")
         }
     }
 

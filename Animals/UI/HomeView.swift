@@ -56,14 +56,17 @@ struct HomeView: View {
         }
     }
 
-    // Two rows on every iPad: seven groups and five switches don't share one row
+    // Two rows on every iPad: seven groups and the shown switches don't share one row
     // even on a 13-inch screen.
     private var header: some View {
         VStack(alignment: .leading, spacing: 12) {
             CategoryFilter(selection: $filter)
             HStack {
-                QuickStepToggles()
-                Spacer()
+                // Scrolls only when a parent shows more languages than fit beside the
+                // gear; the default three never do.
+                ScrollView(.horizontal, showsIndicators: false) {
+                    QuickStepToggles()
+                }
                 settingsButton
             }
         }
@@ -179,14 +182,14 @@ private struct CategoryFilter: View {
     }
 }
 
-/// The same switches as Settings, in the playback order, so a parent can change what
-/// plays without leaving the grid.
+/// The switches of the steps shown in Settings, in the playback order, so a parent can
+/// change what plays without leaving the grid.
 private struct QuickStepToggles: View {
     @EnvironmentObject private var settings: PlaybackSettings
 
     var body: some View {
         HStack(spacing: 8) {
-            ForEach(settings.steps) { setting in
+            ForEach(settings.shownSteps) { setting in
                 Button {
                     settings.toggle(setting.step)
                 } label: {

@@ -20,6 +20,11 @@ struct Animal: Codable, Identifiable, Hashable, Sendable {
     let ja: String
     /// Spoken only, never shown; Brazilian Portuguese.
     let pt: String
+    /// Spoken only, never shown: French, Spanish as spoken in Spain, and Korean in
+    /// Hangul. Like `pt`, no article, the way a picture book labels a picture.
+    let fr: String
+    let es: String
+    let ko: String
     /// Only used to derive the icon file name; the app never draws system emoji. Nil
     /// for an animal Unicode has no emoji for: its icon is drawn for this app
     /// (tools/icons/<id>.svg).
@@ -34,6 +39,12 @@ struct Animal: Codable, Identifiable, Hashable, Sendable {
             .map { String($0.value, radix: 16) }
             .joined(separator: "-") + ".png"
     }
+
+    /// Spoken only: a homophone spelling for a name the zh-TW voice misreads. Skunk
+    /// is 殠鼬 because 美佳 reads 臭 as ㄒㄧㄡˋ (checked by ear on macOS's 美佳).
+    var zhSpeech: String? = nil
+    /// What the zh-TW synthesizer is given in place of `zh`.
+    var spokenZh: String { zhSpeech ?? zh }
 
     /// Pairs each character with its syllable for the ruby layout.
     var zhuyinPairs: [(character: String, syllable: String)] {

@@ -12,21 +12,13 @@ struct SettingsView: View {
             List {
                 Section {
                     ForEach($settings.steps) { $setting in
-                        Toggle(isOn: $setting.enabled) {
-                            HStack(spacing: 12) {
-                                IconImage(fileName: setting.step.iconFileName).frame(width: 30, height: 30)
-                                Text(setting.step.label)
-                            }
-                            .font(.system(size: 20, weight: .semibold, design: .rounded))
-                        }
-                        .frame(minHeight: 52)
-                        .accessibilityIdentifier("step-\(setting.step.rawValue)")
+                        StepRow(setting: $setting) { settings.setShown(setting.step, $0) }
                     }
                     .onMove(perform: settings.move)
                 } header: {
                     Text("點動物時播放")
                 } footer: {
-                    Text("拖曳右側把手調整順序，由上往下播放。全部關閉時只看不聽。")
+                    Text("眼睛：要不要放在主畫面上，隱藏的不會播放。開關：點動物時要不要播放。拖曳右側把手調整順序，由上往下播放。")
                 }
 
                 Section {
@@ -77,5 +69,41 @@ struct SettingsView: View {
             }
         }
         .navigationViewStyle(.stack)
+    }
+}
+
+/// One step: whether its switch is on the home screen (the eye), and whether it plays
+/// (the toggle, dimmed while hidden because a hidden step never plays).
+private struct StepRow: View {
+    @Binding var setting: StepSetting
+    let setShown: (Bool) -> Void
+
+    var body: some View {
+        HStack(spacing: 12) {
+            IconImage(fileName: setting.step.iconFileName).frame(width: 30, height: 30)
+            Text(setting.step.label)
+                .font(.system(size: 20, weight: .semibold, design: .rounded))
+                .foregroundColor(setting.shown ? .primary : .secondary)
+            Spacer()
+            // Borderless: in an editing list a plain button makes the whole row its target.
+            Button {
+                setShown(!setting.shown)
+            } label: {
+                Image(systemName: setting.shown ? "eye.fill" : "eye.slash")
+                    .font(.system(size: 20, weight: .semibold))
+                    .foregroundColor(setting.shown ? .accentColor : .secondary)
+                    .frame(width: 44, height: 44)
+            }
+            .buttonStyle(.borderless)
+            .accessibilityLabel("在主畫面顯示 \(setting.step.label)")
+            .accessibilityValue(setting.shown ? "開" : "關")
+            .accessibilityIdentifier("show-\(setting.step.rawValue)")
+            Toggle("", isOn: $setting.enabled)
+                .labelsHidden()
+                .disabled(!setting.shown)
+                .accessibilityLabel("播放 \(setting.step.label)")
+                .accessibilityIdentifier("step-\(setting.step.rawValue)")
+        }
+        .frame(minHeight: 52)
     }
 }

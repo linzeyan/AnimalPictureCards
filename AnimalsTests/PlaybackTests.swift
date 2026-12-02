@@ -29,8 +29,10 @@ private final class FakePlayer: StepPlaying {
 
 @MainActor
 final class PlaybackSequencerTests: XCTestCase {
-    private let dog = Animal(id: "dog", category: .farm, zh: "狗", zhuyin: ["ㄍㄡˇ"], en: "Dog", ja: "いぬ", pt: "Cachorro", emoji: "🐶")
-    private let cat = Animal(id: "cat", category: .farm, zh: "貓", zhuyin: ["ㄇㄠ"], en: "Cat", ja: "ねこ", pt: "Gato", emoji: "🐱")
+    private let dog = Animal(id: "dog", category: .farm, zh: "狗", zhuyin: ["ㄍㄡˇ"], en: "Dog", ja: "いぬ", pt: "Cachorro",
+                             fr: "Chien", es: "Perro", ko: "강아지", emoji: "🐶")
+    private let cat = Animal(id: "cat", category: .farm, zh: "貓", zhuyin: ["ㄇㄠ"], en: "Cat", ja: "ねこ", pt: "Gato",
+                             fr: "Chat", es: "Gato", ko: "고양이", emoji: "🐱")
 
     func testPlaysStepsInTheParentsOrder() async {
         let player = FakePlayer()
@@ -84,20 +86,43 @@ final class PlaybackSettingsTests: XCTestCase {
         defaults.removePersistentDomain(forName: #function)
     }
 
-    func testDefaultsToSoundChineseEnglishWithTheNewLanguagesOff() {
+    private let otherLanguages: [PlaybackStep] = [.japanese, .portuguese, .french, .spanish, .korean]
+
+    /// A new install shows and plays only the call, Chinese and English.
+    func testDefaultsShowOnlySoundChineseEnglish() {
         let settings = PlaybackSettings(defaults: defaults)
-        XCTAssertEqual(settings.steps.map(\.step), [.sound, .chinese, .english, .japanese, .portuguese])
+        XCTAssertEqual(settings.steps.map(\.step), [.sound, .chinese, .english] + otherLanguages)
+        XCTAssertEqual(settings.shownSteps.map(\.step), [.sound, .chinese, .english])
         XCTAssertEqual(settings.enabledSteps, [.sound, .chinese, .english])
     }
 
     /// The parent sets this once; it has to survive relaunching the app.
-    func testOrderAndSwitchesPersist() {
+    func testOrderSwitchesAndVisibilityPersist() {
         let settings = PlaybackSettings(defaults: defaults)
         settings.move(from: [2], to: 0)
         settings.toggle(.sound)
+        settings.setShown(.korean, true)
         let reloaded = PlaybackSettings(defaults: defaults)
-        XCTAssertEqual(reloaded.steps.map(\.step), [.english, .sound, .chinese, .japanese, .portuguese])
-        XCTAssertEqual(reloaded.enabledSteps, [.english, .chinese])
+        XCTAssertEqual(reloaded.steps.map(\.step), [.english, .sound, .chinese] + otherLanguages)
+        XCTAssertEqual(reloaded.shownSteps.map(\.step), [.english, .sound, .chinese, .korean])
+        XCTAssertEqual(reloaded.enabledSteps, [.english, .chinese, .korean])
+    }
+
+    /// Hidden means the child can't hear it: a language switched on and then hidden
+    /// must go quiet, or the home screen would no longer explain what plays.
+    func testHiddenStepNeverPlays() {
+        let settings = PlaybackSettings(defaults: defaults)
+        settings.setShown(.english, false)
+        XCTAssertEqual(settings.enabledSteps, [.sound, .chinese])
+        XCTAssertTrue(settings.steps.first { $0.step == .english }!.enabled, "the switch is kept for when it is shown again")
+    }
+
+    /// The parent shows a language to hear it; a shown-but-silent switch would look
+    /// broken on the first tap.
+    func testShowingALanguageSwitchesItOn() {
+        let settings = PlaybackSettings(defaults: defaults)
+        settings.setShown(.french, true)
+        XCTAssertEqual(settings.enabledSteps, [.sound, .chinese, .english, .french])
     }
 
     func testOpensCardDefaultsOnAndPersists() {
@@ -106,26 +131,28 @@ final class PlaybackSettingsTests: XCTestCase {
         XCTAssertFalse(PlaybackSettings(defaults: defaults).opensCard)
     }
 
-    /// 1.0.0 saved only three steps. Its users keep their order and switches after
-    /// updating, and the new languages appear switched off at the end, not lost.
-    func testListSavedBefore1_1KeepsTheParentsChoiceAndGainsTheNewSteps() throws {
-        let saved = [StepSetting(step: .english, enabled: true), StepSetting(step: .sound, enabled: false),
-                     StepSetting(step: .chinese, enabled: true)]
-        defaults.set(try JSONEncoder().encode(saved), forKey: "playbackSteps")
+    /// 1.0.0 saved three steps and no visibility, in this shape. Its users keep
+    /// their order and switches, all three stay on the home screen (as they were), and
+    /// the new languages arrive hidden at the end.
+    func testListSavedBy1_0KeepsTheParentsChoiceAndGainsHiddenLanguages() throws {
+        let saved = #"[{"step":"english","enabled":true},{"step":"sound","enabled":false},{"step":"chinese","enabled":true}]"#
+        defaults.set(Data(saved.utf8), forKey: "playbackSteps")
         let settings = PlaybackSettings(defaults: defaults)
-        XCTAssertEqual(settings.steps.map(\.step), [.english, .sound, .chinese, .japanese, .portuguese])
+        XCTAssertEqual(settings.steps.map(\.step), [.english, .sound, .chinese] + otherLanguages)
+        XCTAssertEqual(settings.shownSteps.map(\.step), [.english, .sound, .chinese])
         XCTAssertEqual(settings.enabledSteps, [.english, .chinese])
     }
 
-    /// A stored list missing a step would leave no switch to turn it back on.
-    func testIncompleteStoredListGainsTheMissingSwitches() throws {
-        let partial = [StepSetting(step: .chinese, enabled: true)]
+    /// A stored list missing a step would leave no row to show it again.
+    func testIncompleteStoredListGainsTheMissingRows() throws {
+        let partial = [StepSetting(step: .chinese, enabled: true, shown: true)]
         defaults.set(try JSONEncoder().encode(partial), forKey: "playbackSteps")
         XCTAssertEqual(Set(PlaybackSettings(defaults: defaults).steps.map(\.step)), Set(PlaybackStep.allCases))
     }
 
     func testDuplicatedStoredListFallsBackToDefault() throws {
-        let broken = [StepSetting(step: .chinese, enabled: true), StepSetting(step: .chinese, enabled: false)]
+        let broken = [StepSetting(step: .chinese, enabled: true, shown: true),
+                      StepSetting(step: .chinese, enabled: false, shown: true)]
         defaults.set(try JSONEncoder().encode(broken), forKey: "playbackSteps")
         XCTAssertEqual(PlaybackSettings(defaults: defaults).steps, PlaybackSettings.defaultSteps)
     }
