@@ -11,7 +11,7 @@ struct AnimalPhoto: View {
         // The photo sits in an overlay so it takes the size it is given: as a ZStack
         // child, scaledToFill made the stack as wide as the filled photo, and on a
         // 13-inch iPad in landscape that pushed the card past the screen edges.
-        Theme.tint(animal.habitat)
+        Theme.tint(animal.category)
             .overlay {
                 if let image {
                     Image(uiImage: image)

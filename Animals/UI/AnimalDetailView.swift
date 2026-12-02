@@ -77,7 +77,7 @@ struct AnimalDetailView: View {
                 .matchedGeometryEffect(id: animal.id, in: namespace)
                 .padding(14)
                 .frame(width: 112, height: 112)
-                .background(Circle().fill(Theme.tint(animal.habitat)))
+                .background(Circle().fill(Theme.tint(animal.category)))
                 .overlay(Circle().stroke(Color.white, lineWidth: 5))
                 .shadow(color: .black.opacity(0.15), radius: 8, y: 3)
                 .offset(x: 18, y: -18)
@@ -95,7 +95,7 @@ struct AnimalDetailView: View {
             ZhuyinNameView(animal: animal, size: min(110, fitted))
             Text(animal.en)
                 .font(.system(size: 64, weight: .heavy, design: .rounded))
-                .foregroundColor(Theme.accent(animal.habitat))
+                .foregroundColor(Theme.accent(animal.category))
                 .minimumScaleFactor(0.5)
                 .lineLimit(1)
             Button(action: onReplay) {
@@ -104,7 +104,7 @@ struct AnimalDetailView: View {
                     .foregroundColor(.white)
                     .padding(.horizontal, 30)
                     .frame(height: 68)
-                    .background(Capsule().fill(Theme.accent(animal.habitat)))
+                    .background(Capsule().fill(Theme.accent(animal.category)))
             }
             .buttonStyle(SquishButtonStyle())
             .accessibilityIdentifier("detail-replay")

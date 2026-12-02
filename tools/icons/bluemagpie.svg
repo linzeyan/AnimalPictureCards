@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- long tail -->
+  <path d="M70 74 C 84 90, 104 108, 124 124 C 112 126, 90 112, 66 84 Z" fill="#1565C0"/>
+  <path d="M74 76 C 88 92, 106 108, 124 124 C 118 124, 112 122, 106 118 C 92 108, 80 94, 70 80 Z" fill="#42A5F5"/>
+  <path d="M112 116 C 116 120, 120 122, 124 124 C 120 124, 114 124, 110 122 Z" fill="#FAFAFA"/>
+  <path d="M108 112 l 4 -4 M98 104 l 4 -4" stroke="#FAFAFA" stroke-width="3" stroke-linecap="round"/>
+  <!-- body -->
+  <path d="M30 56 C 34 44, 50 40, 64 46 C 78 52, 84 66, 78 80 C 72 90, 56 92, 44 86 C 32 80, 26 68, 30 56 Z" fill="#1E88E5"/>
+  <path d="M34 70 C 40 82, 52 88, 64 86 C 56 92, 42 90, 34 82 Z" fill="#90CAF9"/>
+  <!-- wing -->
+  <path d="M48 56 C 60 52, 76 58, 80 72 C 70 76, 56 72, 48 56 Z" fill="#1565C0"/>
+  <path d="M60 64 h 12 M62 70 h 12" stroke="#FAFAFA" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- black head and neck -->
+  <path d="M14 44 C 14 30, 26 22, 38 24 C 50 26, 54 38, 50 50 C 46 60, 36 64, 26 62 C 18 60, 14 52, 14 44 Z" fill="#212121"/>
+  <!-- red bill -->
+  <path d="M16 40 L 2 46 L 16 48 Z" fill="#E53935"/>
+  <!-- yellow eye -->
+  <circle cx="26" cy="38" r="5" fill="#FDD835"/>
+  <circle cx="26" cy="38" r="2.8" fill="#212121"/>
+  <!-- red legs -->
+  <path d="M46 88 l -4 14 M56 88 l 0 14" stroke="#E53935" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

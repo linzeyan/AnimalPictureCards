@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- branch -->
+  <path d="M10 112 C 40 106, 90 108, 122 104" stroke="#6D4C41" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <!-- tail -->
+  <path d="M78 96 C 84 108, 88 118, 86 126 C 80 126, 74 114, 70 100 Z" fill="#212121"/>
+  <!-- body -->
+  <path d="M50 54 C 52 38, 66 30, 78 32 C 92 34, 98 48, 96 66 C 94 86, 86 104, 72 106 C 58 108, 48 90, 48 72 Z" fill="#263238"/>
+  <!-- white throat -->
+  <path d="M52 48 C 56 40, 64 38, 70 42 C 72 52, 68 62, 58 66 C 52 62, 50 56, 52 48 Z" fill="#FFF8E1"/>
+  <path d="M56 66 C 62 66, 68 64, 72 60 C 72 66, 66 70, 58 70 Z" fill="#E53935"/>
+  <!-- bill -->
+  <path d="M54 38 C 40 30, 16 30, 6 40 C 4 44, 8 48, 14 48 C 28 50, 44 52, 56 50 Z" fill="#FF9800"/>
+  <path d="M8 42 C 22 46, 40 46, 56 46 L 56 50 C 44 52, 28 50, 14 48 C 8 48, 6 45, 8 42 Z" fill="#FFC107"/>
+  <path d="M6 40 C 6 36, 10 34, 14 36 C 12 40, 10 42, 6 40 Z" fill="#212121"/>
+  <path d="M40 33 C 46 34, 52 36, 55 39" fill="none" stroke="#43A047" stroke-width="3" stroke-linecap="round"/>
+  <!-- eye -->
+  <circle cx="66" cy="40" r="7" fill="#4FC3F7"/>
+  <circle cx="66" cy="40" r="4" fill="#212121"/>
+  <!-- feet -->
+  <path d="M64 104 l -4 8 M70 104 l 2 8" stroke="#607D8B" stroke-width="4" stroke-linecap="round"/>
+</svg>

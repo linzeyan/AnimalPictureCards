@@ -13,8 +13,11 @@ struct SettingsView: View {
                 Section {
                     ForEach($settings.steps) { $setting in
                         Toggle(isOn: $setting.enabled) {
-                            Label(setting.step.label, systemImage: setting.step.symbol)
-                                .font(.system(size: 20, weight: .semibold, design: .rounded))
+                            HStack(spacing: 12) {
+                                IconImage(fileName: setting.step.iconFileName).frame(width: 30, height: 30)
+                                Text(setting.step.label)
+                            }
+                            .font(.system(size: 20, weight: .semibold, design: .rounded))
                         }
                         .frame(minHeight: 52)
                         .accessibilityIdentifier("step-\(setting.step.rawValue)")

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- back legs -->
+  <g stroke="#558B2F" stroke-width="3.5" stroke-linecap="round" fill="none">
+    <path d="M70 84 L 56 104 L 50 120"/>
+  <path d="M80 86 L 92 106 L 100 120"/><path d="M84 96 L 104 100 L 116 112"/>
+  </g>
+  <!-- abdomen and wings -->
+  <path d="M68 70 C 76 62, 92 66, 106 80 C 116 92, 118 104, 112 108 C 100 110, 82 96, 72 86 C 66 80, 64 74, 68 70 Z" fill="#7CB342"/>
+  <path d="M74 72 C 86 70, 100 80, 110 96 C 100 98, 86 90, 76 82 Z" fill="#9CCC65"/>
+  <!-- thorax (long neck) -->
+  <path d="M46 34 C 50 32, 54 34, 56 38 L 74 72 C 72 76, 66 76, 64 72 Z" fill="#7CB342"/>
+  <!-- raptorial forelegs -->
+  <path d="M54 46 L 36 62 L 30 52" fill="none" stroke="#689F38" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M60 52 L 46 70 L 38 62" fill="none" stroke="#7CB342" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M30 52 l -2 -3 M38 62 l -3 -2" stroke="#558B2F" stroke-width="2" stroke-linecap="round"/>
+  <!-- triangular head -->
+  <path d="M30 22 L 56 18 L 44 42 Z" fill="#8BC34A" stroke="#8BC34A" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="33" cy="22" r="5.5" fill="#33691E"/>
+  <circle cx="53" cy="19" r="5.5" fill="#33691E"/>
+  <!-- antennae -->
+  <path d="M38 18 C 30 8, 22 4, 14 4 M48 16 C 50 6, 56 2, 64 2" fill="none" stroke="#689F38" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- spiral shell -->
+  <path d="M62 102 C 52 70, 70 30, 98 28 C 120 28, 126 52, 118 72 C 110 92, 88 104, 62 102 Z" fill="#FFB74D"/>
+  <path d="M74 96 C 70 74, 82 50, 100 48 C 114 48, 116 64, 110 76 C 104 88, 90 96, 74 96 Z" fill="#FFCC80"/>
+  <path d="M86 86 C 86 72, 94 62, 102 62 C 108 64, 108 72, 104 78 C 100 84, 94 86, 86 86 Z" fill="#FFB74D"/>
+  <circle cx="99" cy="72" r="4" fill="#FB8C00"/>
+  <path d="M70 40 C 78 34, 86 32, 92 32 M66 56 C 70 50, 76 46, 82 44" fill="none" stroke="#FFE0B2" stroke-width="3" stroke-linecap="round"/>
+  <!-- legs -->
+  <g stroke="#E53935" stroke-width="5" stroke-linecap="round" fill="none">
+    <path d="M44 92 L 32 108 L 26 112"/>
+  <path d="M54 96 L 48 112 L 42 116"/><path d="M62 98 L 62 114 L 58 118"/>
+  </g>
+  <!-- body -->
+  <ellipse cx="46" cy="84" rx="22" ry="16" fill="#EF5350"/>
+  <!-- claws -->
+  <path d="M28 88 C 14 88, 8 78, 12 70 C 18 72, 22 76, 26 76 C 24 72, 26 66, 32 66 C 34 74, 34 82, 28 88 Z" fill="#E53935"/>
+  <path d="M38 98 C 28 104, 18 100, 16 92 C 22 92, 26 92, 30 90 Z" fill="#C62828"/>
+  <!-- eye stalks -->
+  <path d="M38 72 L 34 54 M50 70 L 50 52" stroke="#E53935" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="34" cy="52" rx="4.3" ry="6" fill="#212121"/>
+  <ellipse cx="50" cy="50" rx="4.3" ry="6" fill="#212121"/>
+</svg>

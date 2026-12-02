@@ -37,6 +37,8 @@ final class SystemStepPlayer: NSObject, StepPlaying {
             case .sound: startSound(for: animal)
             case .chinese: speak(animal.zh, language: "zh-TW")
             case .english: speak(animal.en, language: "en-US")
+            case .japanese: speak(animal.ja, language: "ja-JP")
+            case .portuguese: speak(animal.pt, language: "pt-BR")
             }
         }
     }

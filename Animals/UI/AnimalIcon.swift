@@ -7,7 +7,17 @@ struct AnimalIcon: View {
     let animal: Animal
 
     var body: some View {
-        if let image = IconCache.image(for: animal) {
+        IconImage(fileName: animal.iconFileName)
+    }
+}
+
+/// Any picture in Resources/Icons by file name: animals, and the flags and animals
+/// on the filter and playback buttons.
+struct IconImage: View {
+    let fileName: String
+
+    var body: some View {
+        if let image = IconCache.image(named: fileName) {
             Image(uiImage: image)
                 .resizable()
                 .interpolation(.high)
@@ -22,12 +32,12 @@ struct AnimalIcon: View {
 private enum IconCache {
     private static var images: [String: UIImage] = [:]
 
-    static func image(for animal: Animal) -> UIImage? {
-        if let cached = images[animal.id] { return cached }
-        guard let url = Catalog.iconURL(for: animal), let image = UIImage(contentsOfFile: url.path) else {
+    static func image(named fileName: String) -> UIImage? {
+        if let cached = images[fileName] { return cached }
+        guard let url = Catalog.iconURL(named: fileName), let image = UIImage(contentsOfFile: url.path) else {
             return nil
         }
-        images[animal.id] = image
+        images[fileName] = image
         return image
     }
 }

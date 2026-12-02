@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- body -->
+  <path d="M26 72 C 26 40, 44 22, 64 22 C 84 22, 102 40, 102 72 C 102 96, 88 112, 64 112 C 40 112, 26 96, 26 72 Z" fill="#A1887F"/>
+  <path d="M40 98 C 48 108, 80 108, 88 98 C 84 112, 44 112, 40 98 Z" fill="#8D6E63"/>
+  <!-- flippers -->
+  <path d="M26 94 C 16 100, 10 110, 14 116 C 24 116, 32 108, 36 100 Z" fill="#8D6E63"/>
+  <path d="M102 94 C 112 100, 118 110, 114 116 C 104 116, 96 108, 92 100 Z" fill="#8D6E63"/>
+  <!-- tusks -->
+  <path d="M54 70 C 52 84, 52 96, 56 106 C 60 98, 62 84, 60 70 Z" fill="#FFF8E1"/>
+  <path d="M74 70 C 76 84, 76 96, 72 106 C 68 98, 66 84, 68 70 Z" fill="#FFF8E1"/>
+  <!-- muzzle -->
+  <ellipse cx="56" cy="64" rx="12" ry="10" fill="#D7CCC8"/>
+  <ellipse cx="72" cy="64" rx="12" ry="10" fill="#D7CCC8"/>
+  <g fill="#8D6E63"><circle cx="50" cy="62" r="1.4"/>
+  <circle cx="56" cy="66" r="1.4"/><circle cx="51" cy="69" r="1.4"/>
+    <circle cx="78" cy="62" r="1.4"/>
+  <circle cx="72" cy="66" r="1.4"/><circle cx="77" cy="69" r="1.4"/>
+  </g>
+  <ellipse cx="64" cy="54" rx="6" ry="4" fill="#5D4037"/>
+  <!-- eyes -->
+  <ellipse cx="50" cy="42" rx="3.3" ry="4.6" fill="#212121"/>
+  <ellipse cx="78" cy="42" rx="3.3" ry="4.6" fill="#212121"/>
+</svg>

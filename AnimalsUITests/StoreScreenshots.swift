@@ -1,7 +1,7 @@
 import XCTest
 
 /// App Store screenshots, not a test: `make screenshots` runs it on the 13-inch iPad
-/// simulator in landscape. One card per habitat, the full board, and the parent's
+/// simulator in landscape. One card per group, the full board, and the parent's
 /// settings, in the order the store page shows them.
 @MainActor
 final class StoreScreenshots: XCTestCase {
@@ -15,11 +15,11 @@ final class StoreScreenshots: XCTestCase {
         app.launch()
         XCTAssertTrue(app.buttons["tile-lion"].waitForExistence(timeout: 10))
 
-        card("lion", filter: "陸地", name: "store-01-lion")
+        card("lion", filter: "野生", name: "store-01-lion")
         app.buttons["全部"].tap()
         snap("store-02-home")
         card("dolphin", filter: "海洋", name: "store-03-dolphin")
-        card("parrot", filter: "天空", name: "store-04-parrot")
+        card("parrot", filter: "鳥類", name: "store-04-parrot")
 
         app.buttons["全部"].tap()
         app.buttons["設定"].tap()

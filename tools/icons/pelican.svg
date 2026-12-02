@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- legs -->
+  <path d="M70 106 v 14 h -8 M84 106 v 14 h -8" fill="none" stroke="#FFA726" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- body -->
+  <path d="M50 74 C 50 56, 70 48, 90 54 C 112 60, 124 80, 118 96 C 112 110, 86 112, 68 106 C 54 100, 50 88, 50 74 Z" fill="#FAFAFA"/>
+  <path d="M84 62 C 102 64, 118 78, 118 96 C 110 104, 96 104, 88 96 C 80 86, 80 72, 84 62 Z" fill="#E0E0E0"/>
+  <path d="M100 76 C 108 82, 114 92, 114 100" fill="none" stroke="#9E9E9E" stroke-width="3" stroke-linecap="round"/>
+  <!-- neck -->
+  <path d="M50 78 C 44 64, 42 46, 48 32 C 52 24, 62 24, 64 32 C 66 42, 60 56, 64 66 Z" fill="#FAFAFA"/>
+  <!-- bill and pouch -->
+  <path d="M52 26 L 8 44 C 6 46, 8 48, 10 48 L 56 40 Z" fill="#FFB300"/>
+  <path d="M12 48 C 18 64, 40 68, 54 54 L 56 40 Z" fill="#FF8F00"/>
+  <path d="M10 46 L 54 38" stroke="#E65100" stroke-width="1.6"/>
+  <!-- head -->
+  <circle cx="56" cy="28" r="12" fill="#FAFAFA"/>
+  <path d="M56 16 C 62 12, 70 14, 72 18 C 66 18, 62 20, 60 22 Z" fill="#FFE082"/>
+  <circle cx="57" cy="26" r="3.8" fill="#212121"/>
+</svg>

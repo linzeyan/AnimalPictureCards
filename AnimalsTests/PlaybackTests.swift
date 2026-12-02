@@ -29,8 +29,8 @@ private final class FakePlayer: StepPlaying {
 
 @MainActor
 final class PlaybackSequencerTests: XCTestCase {
-    private let dog = Animal(id: "dog", habitat: .land, zh: "狗", zhuyin: ["ㄍㄡˇ"], en: "Dog", emoji: "🐶")
-    private let cat = Animal(id: "cat", habitat: .land, zh: "貓", zhuyin: ["ㄇㄠ"], en: "Cat", emoji: "🐱")
+    private let dog = Animal(id: "dog", category: .farm, zh: "狗", zhuyin: ["ㄍㄡˇ"], en: "Dog", ja: "いぬ", pt: "Cachorro", emoji: "🐶")
+    private let cat = Animal(id: "cat", category: .farm, zh: "貓", zhuyin: ["ㄇㄠ"], en: "Cat", ja: "ねこ", pt: "Gato", emoji: "🐱")
 
     func testPlaysStepsInTheParentsOrder() async {
         let player = FakePlayer()
@@ -84,8 +84,9 @@ final class PlaybackSettingsTests: XCTestCase {
         defaults.removePersistentDomain(forName: #function)
     }
 
-    func testDefaultsToEverythingOnInSoundChineseEnglishOrder() {
+    func testDefaultsToSoundChineseEnglishWithTheNewLanguagesOff() {
         let settings = PlaybackSettings(defaults: defaults)
+        XCTAssertEqual(settings.steps.map(\.step), [.sound, .chinese, .english, .japanese, .portuguese])
         XCTAssertEqual(settings.enabledSteps, [.sound, .chinese, .english])
     }
 
@@ -95,7 +96,7 @@ final class PlaybackSettingsTests: XCTestCase {
         settings.move(from: [2], to: 0)
         settings.toggle(.sound)
         let reloaded = PlaybackSettings(defaults: defaults)
-        XCTAssertEqual(reloaded.steps.map(\.step), [.english, .sound, .chinese])
+        XCTAssertEqual(reloaded.steps.map(\.step), [.english, .sound, .chinese, .japanese, .portuguese])
         XCTAssertEqual(reloaded.enabledSteps, [.english, .chinese])
     }
 
@@ -105,10 +106,27 @@ final class PlaybackSettingsTests: XCTestCase {
         XCTAssertFalse(PlaybackSettings(defaults: defaults).opensCard)
     }
 
+    /// 1.0.0 saved only three steps. Its users keep their order and switches after
+    /// updating, and the new languages appear switched off at the end, not lost.
+    func testListSavedBefore1_1KeepsTheParentsChoiceAndGainsTheNewSteps() throws {
+        let saved = [StepSetting(step: .english, enabled: true), StepSetting(step: .sound, enabled: false),
+                     StepSetting(step: .chinese, enabled: true)]
+        defaults.set(try JSONEncoder().encode(saved), forKey: "playbackSteps")
+        let settings = PlaybackSettings(defaults: defaults)
+        XCTAssertEqual(settings.steps.map(\.step), [.english, .sound, .chinese, .japanese, .portuguese])
+        XCTAssertEqual(settings.enabledSteps, [.english, .chinese])
+    }
+
     /// A stored list missing a step would leave no switch to turn it back on.
-    func testIncompleteStoredListFallsBackToDefault() throws {
+    func testIncompleteStoredListGainsTheMissingSwitches() throws {
         let partial = [StepSetting(step: .chinese, enabled: true)]
         defaults.set(try JSONEncoder().encode(partial), forKey: "playbackSteps")
+        XCTAssertEqual(Set(PlaybackSettings(defaults: defaults).steps.map(\.step)), Set(PlaybackStep.allCases))
+    }
+
+    func testDuplicatedStoredListFallsBackToDefault() throws {
+        let broken = [StepSetting(step: .chinese, enabled: true), StepSetting(step: .chinese, enabled: false)]
+        defaults.set(try JSONEncoder().encode(broken), forKey: "playbackSteps")
         XCTAssertEqual(PlaybackSettings(defaults: defaults).steps, PlaybackSettings.defaultSteps)
     }
 }

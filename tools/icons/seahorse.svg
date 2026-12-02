@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- dorsal fin -->
+  <path d="M84 52 C 100 48, 106 62, 98 76 C 92 72, 88 64, 84 52 Z" fill="#FFE082"/>
+  <!-- body and curled tail -->
+  <path d="M60 30 C 78 30, 90 44, 88 62 C 86 80, 74 92, 74 104 C 74 114, 84 118, 90 112 C 95 107, 90 100, 85 103
+           C 92 96, 104 104, 98 116 C 92 126, 70 126, 64 110 C 58 96, 70 84, 68 70 C 66 60, 56 56, 52 50 Z" fill="#FFA726"/>
+  <!-- belly plates -->
+  <path d="M66 62 C 72 66, 74 76, 70 86 C 66 96, 62 102, 64 110 C 58 98, 62 88, 64 80 C 66 72, 64 66, 66 62 Z" fill="#FFCC80"/>
+  <path d="M64 70 h 8 M63 78 h 8 M61 86 h 8 M60 94 h 7" stroke="#FB8C00" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- head with snout -->
+  <path d="M46 22 C 58 14, 74 18, 78 30 C 82 42, 72 50, 62 50 C 54 50, 50 46, 44 46 L 20 48 C 14 48, 12 40, 18 38 L 42 34 C 42 30, 42 26, 46 22 Z" fill="#FFA726"/>
+  <!-- crown -->
+  <path d="M52 20 L 54 8 L 60 17 L 64 7 L 68 18 L 73 12 L 72 24 Z" fill="#FB8C00"/>
+  <!-- eye -->
+  <circle cx="60" cy="31" r="4.6" fill="#212121"/>
+</svg>

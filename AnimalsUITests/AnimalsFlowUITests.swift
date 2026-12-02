@@ -31,7 +31,7 @@ final class AnimalsFlowUITests: XCTestCase {
         snap("\(prefix)-01-home")
 
         // Every header control must be on screen: a portrait iPad mini once had no room.
-        for label in ["全部", "陸地", "海洋", "天空", "動物叫聲", "中文", "英文", "設定"] {
+        for label in ["全部", "農場", "野生", "海洋", "鳥類", "蟲蟲", "爬蟲兩棲", "動物叫聲", "中文", "English", "日本語", "Português", "設定"] {
             XCTAssertTrue(app.buttons[label].isHittable, "\(label) is off screen")
         }
 
@@ -48,7 +48,7 @@ final class AnimalsFlowUITests: XCTestCase {
         close.tap()
         XCTAssertTrue(close.waitForNonExistence(timeout: 3))
 
-        app.buttons["天空"].tap()
+        app.buttons["鳥類"].tap()
         app.buttons["tile-owl"].tap()
         XCTAssertTrue(close.waitForExistence(timeout: 3))
         sleep(1)
@@ -109,5 +109,47 @@ final class AnimalsFlowUITests: XCTestCase {
     func testPortraitFlow() {
         launch(.portrait)
         flow(prefix: "portrait")
+    }
+
+    /// Reported on 1.0.0: 「螢幕轉向時彈出的圖會被截斷，沒有變成橫式」. A child turns the
+    /// iPad with a card open; the card must re-lay itself out for the new shape
+    /// (photo beside the names in landscape, above them in portrait), not stay cut off
+    /// in the old one.
+    func test_regression_fb20261202a_cardFollowsRotation() {
+        for start in [UIDeviceOrientation.portrait, .landscapeLeft] {
+            launch(start)
+            // A wide photo: filling a landscape card's narrow picture slot once made
+            // the card wider than the screen.
+            app.buttons["野生"].tap()
+            app.buttons["tile-lion"].tap()
+            let close = app.buttons["detail-close"]
+            XCTAssertTrue(close.waitForExistence(timeout: 3))
+            let turns: [UIDeviceOrientation] = start == .portrait
+                ? [.landscapeLeft, .portrait, .landscapeRight]
+                : [.portrait, .landscapeLeft, .portraitUpsideDown]
+            for orientation in turns {
+                XCUIDevice.shared.orientation = orientation
+                sleep(2)
+                let name = "rotate-\(start.isPortrait ? "p" : "l")-to-\(orientation.rawValue)"
+                snap(name)
+                assertCardFits(landscape: orientation.isLandscape, name)
+            }
+            app.terminate()
+        }
+    }
+
+    private func assertCardFits(landscape: Bool, _ name: String) {
+        let window = app.windows.firstMatch.frame
+        let close = app.buttons["detail-close"].frame
+        let replay = app.buttons["detail-replay"].frame
+        let english = app.staticTexts["Lion"].frame
+        for (what, frame) in [("close button", close), ("replay button", replay), ("English name", english)] {
+            XCTAssertTrue(window.contains(frame), "\(name): \(what) cut off \(frame) in \(window)")
+        }
+        if landscape {
+            XCTAssertGreaterThan(replay.minX, window.midX, "\(name): names not beside the photo in landscape")
+        } else {
+            XCTAssertGreaterThan(replay.minY, window.midY, "\(name): names not below the photo in portrait")
+        }
     }
 }

@@ -11,9 +11,20 @@ final class CatalogTests: XCTestCase {
         XCTAssertEqual(ids.count, Set(ids).count, "duplicate ids: \(ids.duplicates)")
     }
 
-    func testEveryHabitatHasAnimals() {
-        for habitat in Habitat.allCases {
-            XCTAssertGreaterThanOrEqual(animals.filter { $0.habitat == habitat }.count, 12, "\(habitat)")
+    /// An empty group would be a filter button that shows a blank grid.
+    func testEveryCategoryHasAnimals() {
+        for category in Category.allCases {
+            XCTAssertGreaterThanOrEqual(animals.filter { $0.category == category }.count, 4, "\(category)")
+        }
+    }
+
+    /// The filter and playback buttons are pictures for children who can't read; a
+    /// missing file leaves a button with only a word on it.
+    func testEveryButtonPictureShips() throws {
+        let names = Category.allCases.map(\.iconFileName) + PlaybackStep.allCases.map(\.iconFileName)
+        for name in names {
+            let url = try XCTUnwrap(Catalog.iconURL(named: name))
+            XCTAssertNotNil(UIImage(contentsOfFile: url.path), "missing Icons/\(name)")
         }
     }
 
@@ -30,6 +41,17 @@ final class CatalogTests: XCTestCase {
             for syllable in animal.zhuyin {
                 XCTAssertNotNil(ZhuyinSyllable(syllable), "\(animal.id): \(syllable)")
             }
+        }
+    }
+
+    /// Japanese is written in kana: the synthesizer can misread kanji (鹿 as か or
+    /// しか), and a child hears the wrong word with no text to correct it.
+    func testJapaneseAndPortugueseNamesAreSpeakable() throws {
+        let kana = try NSRegularExpression(pattern: "^[\\p{Hiragana}\\p{Katakana}ー]+$")
+        for animal in animals {
+            let range = NSRange(animal.ja.startIndex..., in: animal.ja)
+            XCTAssertNotNil(kana.firstMatch(in: animal.ja, range: range), "\(animal.id): \(animal.ja)")
+            XCTAssertFalse(animal.pt.trimmingCharacters(in: .whitespaces).isEmpty, "\(animal.id): no Portuguese name")
         }
     }
 

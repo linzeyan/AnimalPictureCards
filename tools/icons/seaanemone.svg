@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- tentacles -->
+  <g stroke-linecap="round" fill="none">
+    <g stroke="#F06292" stroke-width="9">
+      <path d="M40 66 C 30 50, 20 44, 14 30"/>
+  <path d="M50 60 C 44 42, 40 30, 38 14"/><path d="M64 58 C 64 40, 62 26, 64 10"/>
+      <path d="M78 60 C 84 42, 88 30, 90 14"/>
+  <path d="M88 66 C 98 50, 108 44, 114 30"/>
+    </g>
+    <g stroke="#F48FB1" stroke-width="8">
+      <path d="M34 72 C 22 66, 12 66, 6 56"/>
+  <path d="M45 62 C 36 48, 28 40, 26 24"/><path d="M57 58 C 54 42, 50 30, 52 14"/>
+      <path d="M71 58 C 74 42, 78 30, 76 14"/>
+  <path d="M83 62 C 92 48, 100 40, 102 24"/><path d="M94 72 C 106 66, 116 66, 122 56"/>
+    </g>
+  </g>
+  <g fill="#FCE4EC">
+    <circle cx="14" cy="30" r="4.5"/>
+  <circle cx="38" cy="14" r="4.5"/><circle cx="64" cy="10" r="4.5"/>
+  <circle cx="90" cy="14" r="4.5"/><circle cx="114" cy="30" r="4.5"/>
+    <circle cx="6" cy="56" r="4"/>
+  <circle cx="26" cy="24" r="4"/><circle cx="52" cy="14" r="4"/>
+  <circle cx="76" cy="14" r="4"/><circle cx="102" cy="24" r="4"/>
+  <circle cx="122" cy="56" r="4"/>
+  </g>
+  <!-- column -->
+  <path d="M30 70 C 30 62, 98 62, 98 70 L 92 110 C 90 120, 38 120, 36 110 Z" fill="#FF7043"/>
+  <ellipse cx="64" cy="68" rx="34" ry="9" fill="#EC407A"/>
+  <path d="M44 80 L 46 110 M64 82 L 64 114 M84 80 L 82 110" stroke="#F4511E" stroke-width="3" stroke-linecap="round"/>
+  <!-- rock -->
+  <path d="M14 116 C 24 106, 104 106, 114 116 C 116 124, 12 124, 14 116 Z" fill="#8D6E63"/>
+</svg>

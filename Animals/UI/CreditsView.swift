@@ -10,7 +10,7 @@ struct CreditsView: View {
     var body: some View {
         List {
             Section {
-                Text("動物圖示：Noto Emoji（Google），SIL Open Font License 1.1")
+                Text("動物圖示：Noto Emoji（Google），SIL Open Font License 1.1；沒有 emoji 的動物（例如海馬、翠鳥）為本 App 自繪；國旗為 Noto Emoji 的 region-flags（公有領域）")
                     .font(.footnote)
             }
             ForEach(animals) { animal in

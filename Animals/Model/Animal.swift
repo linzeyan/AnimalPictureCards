@@ -1,24 +1,35 @@
 import Foundation
 
-enum Habitat: String, Codable, CaseIterable, Identifiable, Sendable {
-    case land, sea, air
+/// The filter row. Groups a child (and the grown-up naming them) would sort animals
+/// into, not taxonomy: a penguin lives with the sea animals, a bat with the wild ones.
+enum Category: String, Codable, CaseIterable, Identifiable, Sendable {
+    case farm, wild, sea, bird, insect, reptile
 
     var id: String { rawValue }
 }
 
 struct Animal: Codable, Identifiable, Hashable, Sendable {
     let id: String
-    let habitat: Habitat
+    let category: Category
     /// Chinese name; one zhuyin syllable per character.
     let zh: String
     let zhuyin: [String]
     let en: String
-    /// Only used to derive the icon file name; the app never draws system emoji.
-    let emoji: String
+    /// Spoken only, never shown: written the way a Japanese picture book would
+    /// (kana, not kanji), so the synthesizer cannot pick a wrong reading.
+    let ja: String
+    /// Spoken only, never shown; Brazilian Portuguese.
+    let pt: String
+    /// Only used to derive the icon file name; the app never draws system emoji. Nil
+    /// for an animal Unicode has no emoji for: its icon is drawn for this app
+    /// (tools/icons/<id>.svg).
+    let emoji: String?
 
-    /// Same rule as tools/fetch_icons.py: code points in hex, VS16 dropped, joined by "-".
+    /// Same rule as tools/fetch_icons.py: code points in hex, VS16 dropped, joined by
+    /// "-"; the animal's id when it has no emoji.
     var iconFileName: String {
-        emoji.unicodeScalars
+        guard let emoji else { return "\(id).png" }
+        return emoji.unicodeScalars
             .filter { $0.value != 0xFE0F }
             .map { String($0.value, radix: 16) }
             .joined(separator: "-") + ".png"
@@ -44,7 +55,11 @@ enum Catalog {
     }
 
     static func iconURL(for animal: Animal, in bundle: Bundle = .main) -> URL? {
-        bundle.resourceURL?.appendingPathComponent("Icons/\(animal.iconFileName)")
+        iconURL(named: animal.iconFileName, in: bundle)
+    }
+
+    static func iconURL(named fileName: String, in bundle: Bundle = .main) -> URL? {
+        bundle.resourceURL?.appendingPathComponent("Icons/\(fileName)")
     }
 
     static func photoURL(for animal: Animal, in bundle: Bundle = .main) -> URL? {

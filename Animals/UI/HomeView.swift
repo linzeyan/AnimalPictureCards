@@ -3,7 +3,7 @@ import SwiftUI
 struct HomeView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var settings: PlaybackSettings
-    @State private var filter: Habitat?
+    @State private var filter: Category?
     @State private var selected: Animal?
     @State private var showingSettings = false
     /// The tile that just started playing in no-card mode; it bounces so the child sees
@@ -13,23 +13,21 @@ struct HomeView: View {
 
     private var visible: [Animal] {
         guard let filter else { return model.animals }
-        return model.animals.filter { $0.habitat == filter }
+        return model.animals.filter { $0.category == filter }
     }
 
     var body: some View {
-        GeometryReader { proxy in
-            content(wide: proxy.size.width >= 940)
-        }
+        content
         .sheet(isPresented: $showingSettings) {
             SettingsView(animals: model.animals, credits: model.credits).environmentObject(settings)
         }
     }
 
-    private func content(wide: Bool) -> some View {
+    private var content: some View {
         ZStack {
             Theme.background.ignoresSafeArea()
             VStack(spacing: 0) {
-                header(wide: wide)
+                header
                 ScrollView {
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 76, maximum: 96), spacing: 12)], spacing: 12) {
                         ForEach(visible) { animal in
@@ -58,26 +56,15 @@ struct HomeView: View {
         }
     }
 
-    // ViewThatFits would pick the layout itself, but it needs iOS 16: a portrait iPad
-    // mini (744pt) cannot fit the filter and the switches on one row.
-    private func header(wide: Bool) -> some View {
-        Group {
-            if wide {
-                HStack(spacing: 14) {
-                    HabitatFilter(selection: $filter)
-                    Spacer(minLength: 12)
-                    QuickStepToggles()
-                    settingsButton
-                }
-            } else {
-                VStack(alignment: .leading, spacing: 12) {
-                    HabitatFilter(selection: $filter)
-                    HStack {
-                        QuickStepToggles()
-                        Spacer()
-                        settingsButton
-                    }
-                }
+    // Two rows on every iPad: seven groups and five switches don't share one row
+    // even on a 13-inch screen.
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            CategoryFilter(selection: $filter)
+            HStack {
+                QuickStepToggles()
+                Spacer()
+                settingsButton
             }
         }
         .padding(.horizontal, 28)
@@ -138,7 +125,7 @@ private struct AnimalTile: View {
                 .aspectRatio(1, contentMode: .fit)
                 .background(
                     RoundedRectangle(cornerRadius: 20, style: .continuous)
-                        .fill(Theme.tint(animal.habitat))
+                        .fill(Theme.tint(animal.category))
                 )
                 .scaleEffect(isBouncing ? 1.18 : 1)
                 .zIndex(isBouncing ? 1 : 0)
@@ -150,29 +137,42 @@ private struct AnimalTile: View {
     }
 }
 
-private struct HabitatFilter: View {
-    @Binding var selection: Habitat?
+private struct CategoryFilter: View {
+    @Binding var selection: Category?
 
     var body: some View {
-        HStack(spacing: 10) {
-            pill(title: "全部", symbol: "square.grid.2x2.fill", value: nil)
-            ForEach(Habitat.allCases) { habitat in
-                pill(title: habitat.title, symbol: habitat.symbol, value: habitat)
+        // Sized to fit a portrait iPad mini (688pt between the margins) with "全部"
+        // as a picture only; the scroll view is the fallback for larger text.
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 6) {
+                pill(title: nil, value: nil) {
+                    Image(systemName: "square.grid.2x2.fill").font(.system(size: 20, weight: .bold))
+                }
+                .accessibilityLabel("全部")
+                ForEach(Category.allCases) { category in
+                    pill(title: category.title, value: category) {
+                        IconImage(fileName: category.iconFileName).frame(width: 28, height: 28)
+                    }
+                }
             }
         }
     }
 
-    private func pill(title: String, symbol: String, value: Habitat?) -> some View {
+    private func pill<Icon: View>(title: String?, value: Category?, @ViewBuilder icon: () -> Icon) -> some View {
         let isOn = selection == value
         return Button {
             withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) { selection = value }
         } label: {
-            Label(title, systemImage: symbol)
-                .font(.system(size: 20, weight: .bold, design: .rounded))
-                .foregroundColor(isOn ? .white : Theme.accent(value))
-                .padding(.horizontal, 18)
-                .frame(height: 52)
-                .background(Capsule().fill(isOn ? Theme.accent(value) : Color.white))
+            HStack(spacing: 5) {
+                icon()
+                if let title { Text(title) }
+            }
+            .font(.system(size: 18, weight: .bold, design: .rounded))
+            .foregroundColor(isOn ? .white : Theme.accent(value))
+            .padding(.leading, title == nil ? 14 : 8)
+            .padding(.trailing, 14)
+            .frame(height: 52)
+            .background(Capsule().fill(isOn ? Theme.accent(value) : Color.white))
         }
         .buttonStyle(SquishButtonStyle())
         .accessibilityAddTraits(isOn ? .isSelected : [])
@@ -190,14 +190,17 @@ private struct QuickStepToggles: View {
                 Button {
                     settings.toggle(setting.step)
                 } label: {
-                    Label(setting.step.shortLabel, systemImage: setting.step.symbol)
-                        .font(.system(size: 17, weight: .bold, design: .rounded))
-                        .foregroundColor(setting.enabled ? .white : Theme.inkSoft)
-                        .padding(.horizontal, 14)
-                        .frame(height: 44)
-                        .background(
-                            Capsule().fill(setting.enabled ? Theme.ink.opacity(0.85) : Color.white)
-                        )
+                    HStack(spacing: 6) {
+                        IconImage(fileName: setting.step.iconFileName).frame(width: 26, height: 26)
+                        Text(setting.step.shortLabel)
+                    }
+                    .font(.system(size: 17, weight: .bold, design: .rounded))
+                    .foregroundColor(setting.enabled ? .white : Theme.inkSoft)
+                    .padding(.horizontal, 14)
+                    .frame(height: 44)
+                    .background(
+                        Capsule().fill(setting.enabled ? Theme.ink.opacity(0.85) : Color.white)
+                    )
                 }
                 .buttonStyle(SquishButtonStyle())
                 .accessibilityLabel(setting.step.label)

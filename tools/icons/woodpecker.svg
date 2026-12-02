@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- trunk -->
+  <rect x="82" y="0" width="34" height="128" fill="#8D6E63"/>
+  <path d="M90 10 v 20 M104 40 v 26 M92 80 v 24 M108 98 v 22" stroke="#6D4C41" stroke-width="3" stroke-linecap="round"/>
+  <!-- tail braced on the trunk -->
+  <path d="M74 96 L 84 122 L 78 124 L 66 100 Z" fill="#212121"/>
+  <!-- body -->
+  <path d="M48 52 C 50 38, 64 32, 74 38 C 86 46, 86 70, 82 90 C 80 102, 70 106, 62 100 C 52 92, 46 72, 48 52 Z" fill="#212121"/>
+  <path d="M50 58 C 52 72, 56 86, 64 96 C 58 96, 52 86, 50 74 Z" fill="#FAFAFA"/>
+  <!-- white wing patches and bars -->
+  <path d="M66 50 C 72 46, 78 50, 78 58 C 72 60, 68 56, 66 50 Z" fill="#FAFAFA"/>
+  <path d="M70 68 h 10 M70 76 h 10 M70 84 h 9" stroke="#FAFAFA" stroke-width="3" stroke-linecap="round"/>
+  <path d="M64 98 C 68 104, 74 106, 78 104 C 74 100, 70 98, 64 98 Z" fill="#E53935"/>
+  <!-- head -->
+  <circle cx="58" cy="38" r="13" fill="#212121"/>
+  <path d="M46 38 C 50 44, 58 48, 66 46 C 64 40, 56 36, 46 38 Z" fill="#FAFAFA"/>
+  <path d="M56 26 C 62 24, 68 28, 70 34 C 64 32, 60 30, 56 26 Z" fill="#E53935"/>
+  <!-- bill -->
+  <path d="M46 34 L 22 38 L 46 42 Z" fill="#455A64"/>
+  <circle cx="55" cy="41.5" r="2.4" fill="#212121"/>
+  <!-- feet -->
+  <path d="M74 78 l 10 -4 M72 86 l 12 0" stroke="#607D8B" stroke-width="3.4" stroke-linecap="round"/>
+</svg>

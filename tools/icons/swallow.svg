@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- wings spread -->
+  <path d="M60 60 C 44 40, 22 26, 2 22 C 12 40, 32 58, 52 68 Z" fill="#1A237E"/>
+  <path d="M72 60 C 86 38, 106 24, 126 18 C 118 38, 98 58, 78 68 Z" fill="#1A237E"/>
+  <path d="M56 62 C 44 50, 30 42, 16 38 C 26 48, 40 58, 52 66 Z" fill="#283593"/>
+  <path d="M76 62 C 88 48, 102 40, 114 36 C 106 48, 92 58, 80 66 Z" fill="#283593"/>
+  <!-- forked tail -->
+  <path d="M60 86 L 46 124 L 56 104 L 66 96 L 76 104 L 86 124 L 72 86 Z" fill="#1A237E"/>
+  <!-- body -->
+  <ellipse cx="66" cy="72" rx="14" ry="20" fill="#283593"/>
+  <ellipse cx="66" cy="80" rx="9" ry="12" fill="#FFF3E0"/>
+  <!-- head -->
+  <circle cx="66" cy="48" r="13" fill="#283593"/>
+  <path d="M56 54 C 60 62, 72 62, 76 54 C 72 58, 60 58, 56 54 Z" fill="#D84315"/>
+  <path d="M58 50 C 60 58, 72 58, 74 50 C 72 54, 60 54, 58 50 Z" fill="#E64A19"/>
+  <path d="M63 56 L 66 62 L 69 56 Z" fill="#212121"/>
+  <ellipse cx="60" cy="46" rx="2.6" ry="3.6" fill="#212121"/>
+  <ellipse cx="72" cy="46" rx="2.6" ry="3.6" fill="#212121"/>
+</svg>
