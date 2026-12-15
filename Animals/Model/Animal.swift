@@ -1,4 +1,5 @@
 import Foundation
+import ImageIO
 
 /// The filter row. Groups a child (and the grown-up naming them) would sort animals
 /// into, not taxonomy: a penguin lives with the sea animals, a bat with the wild ones.
@@ -75,6 +76,16 @@ enum Catalog {
 
     static func photoURL(for animal: Animal, in bundle: Bundle = .main) -> URL? {
         bundle.url(forResource: animal.id, withExtension: "jpg", subdirectory: "Photos")
+    }
+
+    static func photoAspect(for animal: Animal, in bundle: Bundle = .main) -> CGFloat? {
+        guard let url = photoURL(for: animal, in: bundle),
+              let source = CGImageSourceCreateWithURL(url as CFURL, nil),
+              let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
+              let width = properties[kCGImagePropertyPixelWidth] as? CGFloat,
+              let height = properties[kCGImagePropertyPixelHeight] as? CGFloat, height > 0
+        else { return nil }
+        return width / height
     }
 
     static func soundURL(for animal: Animal, in bundle: Bundle = .main) -> URL? {

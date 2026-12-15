@@ -9,35 +9,33 @@ struct AnimalDetailView: View {
 
     var body: some View {
         GeometryReader { proxy in
-            let wide = proxy.size.width > proxy.size.height
+            let layout = DetailLayout(screen: proxy.size, photoAspect: Catalog.photoAspect(for: animal) ?? 4 / 3)
             ZStack {
                 Color.black.opacity(0.28)
                     .ignoresSafeArea()
                     .onTapGesture(perform: onClose)
                     .transition(.opacity)
 
-                card(wide: wide, size: proxy.size)
+                card(layout)
                     .transition(.scale(scale: 0.9).combined(with: .opacity))
             }
         }
     }
 
-    private func card(wide: Bool, size: CGSize) -> some View {
-        let layout = wide ? AnyLayoutBox.horizontal : AnyLayoutBox.vertical
-        let cardWidth = size.width * (wide ? 0.88 : 0.86)
-        let namesWidth = wide ? (cardWidth - 72 - 36) / 2 : cardWidth - 72
+    private func card(_ layout: DetailLayout) -> some View {
+        let stack = layout.wide ? AnyLayoutBox.horizontal : AnyLayoutBox.vertical
         return ZStack(alignment: .topLeading) {
             RoundedRectangle(cornerRadius: 44, style: .continuous)
                 .fill(Theme.background)
                 .shadow(color: .black.opacity(0.18), radius: 30, y: 12)
 
-            layout.stack {
+            stack.stack {
                 picture
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                names(width: namesWidth)
+                    .frame(width: layout.picture.width, height: layout.picture.height)
+                names(width: layout.namesWidth)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
-            .padding(36)
+            .padding(DetailLayout.padding)
 
             Button(action: onClose) {
                 Image(systemName: "xmark")
@@ -51,7 +49,7 @@ struct AnimalDetailView: View {
             .accessibilityLabel("關閉")
             .accessibilityIdentifier("detail-close")
         }
-        .frame(width: size.width * (wide ? 0.88 : 0.86), height: size.height * (wide ? 0.82 : 0.86))
+        .frame(width: layout.card.width, height: layout.card.height)
     }
 
     /// The real photo fills the frame; the grid icon flies in as a badge on its corner,
@@ -60,6 +58,7 @@ struct AnimalDetailView: View {
         ZStack(alignment: .topTrailing) {
             AnimalPhoto(animal: animal)
                 .clipShape(RoundedRectangle(cornerRadius: 36, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 36, style: .continuous).strokeBorder(Color.black.opacity(0.1), lineWidth: 1))
                 .overlay(alignment: .bottomLeading) {
                     if let credit {
                         Text("\(credit.author.isEmpty ? "Wikimedia Commons" : credit.author) · \(credit.license)")
@@ -120,8 +119,8 @@ private enum AnyLayoutBox {
     @ViewBuilder
     func stack<Content: View>(@ViewBuilder content: () -> Content) -> some View {
         switch self {
-        case .horizontal: HStack(spacing: 36) { content() }
-        case .vertical: VStack(spacing: 28) { content() }
+        case .horizontal: HStack(spacing: DetailLayout.wideGap) { content() }
+        case .vertical: VStack(spacing: DetailLayout.tallGap) { content() }
         }
     }
 }
