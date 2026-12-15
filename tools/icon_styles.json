@@ -1,0 +1,266 @@
+{
+  "_comment": "tools/stylize_icons.py: the prompt and step count for every stylized icon, and the seed picked per animal from build/icon-variants. `prompt` on an animal is appended to _prompt. `fullPrompt` replaces both (used where _prompt's list of body parts made the model add a tail or legs).",
+  "_prompt": "把這張照片裡的動物改畫成兒童圖卡用的扁平向量圖示，全部由沒有邊框的平塗色塊拼成，畫風像 Google Noto 表情符號的動物：保持照片中的姿勢、身體比例與輪廓，嘴、腳、尾巴的形狀和長度都不變，只把形狀修得圓潤簡化；眼睛畫成黑色圓點帶一個小白色高光；用乾淨俐落的平塗色塊和少量柔和漸層，邊緣銳利清楚，輪廓只由填色本身構成、外圍不加線，不畫毛髮或羽毛紋理。保留這種動物的花紋與顏色。整隻動物完整地放在畫面中央，背景是一片純白，沒有地面、沒有陰影、沒有文字。",
+  "_steps": 16,
+  "axolotl": {
+    "prompt": "只畫前面那一隻，不畫水草。",
+    "seed": 2
+  },
+  "formosanbear": {
+    "prompt": "胸前要有明顯的白色 V 字形斑紋，熊沒有長尾巴。",
+    "seed": 1
+  },
+  "goldfish": {
+    "seed": 2
+  },
+  "macaque": {
+    "seed": 1
+  },
+  "pangolin": {
+    "seed": 2
+  },
+  "leopardcat": {
+    "seed": 1
+  },
+  "sikadeer": {
+    "seed": 1
+  },
+  "cheetah": {
+    "seed": 2
+  },
+  "hyena": {
+    "seed": 2
+  },
+  "meerkat": {
+    "seed": 1
+  },
+  "redpanda": {
+    "seed": 1
+  },
+  "lemur": {
+    "seed": 1
+  },
+  "chimpanzee": {
+    "fullPrompt": "把這張照片裡的動物改畫成兒童圖卡用的扁平向量圖示，全部由沒有邊框的平塗色塊拼成，畫風像 Google Noto 表情符號的動物：保持照片中的姿勢、身體比例與輪廓，只把形狀修得圓潤簡化；眼睛畫成黑色圓點帶一個小白色高光；用乾淨俐落的平塗色塊和少量柔和漸層，邊緣銳利清楚，輪廓只由填色本身構成、外圍不加線，不畫毛髮或羽毛紋理。保留這種動物的花紋與顏色。整隻動物完整地放在畫面中央，背景是一片純白，沒有地面、沒有陰影、沒有文字。這是一隻坐著、雙手抱膝的黑猩猩，全身黑毛，臉、耳朵和手掌是淡粉色。",
+    "seed": 2
+  },
+  "porcupine": {
+    "seed": 1
+  },
+  "armadillo": {
+    "seed": 1
+  },
+  "capybara": {
+    "seed": 2
+  },
+  "platypus": {
+    "seed": 1
+  },
+  "sealion": {
+    "seed": 4
+  },
+  "seacucumber": {
+    "fullPrompt": "把這張照片裡的動物改畫成兒童圖卡用的扁平向量圖示，全部由沒有邊框的平塗色塊拼成，畫風像 Google Noto 表情符號的動物：保持照片中的姿勢、身體比例與輪廓，只把形狀修得圓潤簡化；眼睛畫成黑色圓點帶一個小白色高光；用乾淨俐落的平塗色塊和少量柔和漸層，邊緣銳利清楚，輪廓只由填色本身構成、外圍不加線，不畫毛髮或羽毛紋理。保留這種動物的花紋與顏色。整隻動物完整地放在畫面中央，背景是一片純白，沒有地面、沒有陰影、沒有文字。這是一條海參：像一根又長又軟的深色黃瓜，表面有圓圓的小突起，平平地躺在海底，看起來就像一根軟軟的長條。",
+    "seed": 2
+  },
+  "nautilus": {
+    "seed": 1
+  },
+  "mikado": {
+    "fullPrompt": "把這張照片裡的動物改畫成兒童圖卡用的扁平向量圖示，全部由沒有邊框的平塗色塊拼成，畫風像 Google Noto 表情符號的動物：保持照片中的姿勢、身體比例與輪廓，只把形狀修得圓潤簡化；眼睛畫成黑色圓點帶一個小白色高光；用乾淨俐落的平塗色塊和少量柔和漸層，邊緣銳利清楚，輪廓只由填色本身構成、外圍不加線，不畫毛髮或羽毛紋理。保留這種動物的花紋與顏色。整隻動物完整地放在畫面中央，背景是一片純白，沒有地面、沒有陰影、沒有文字。這是一隻公的帝雉：全身深藍黑色帶光澤，臉頰有鮮紅色的裸皮，翅膀上有白色橫紋，長長的尾巴是黑白相間的橫條。",
+    "seed": 1
+  },
+  "ostrich": {
+    "seed": 1
+  },
+  "hornbill": {
+    "seed": 1
+  },
+  "budgie": {
+    "seed": 1
+  },
+  "firefly": {
+    "seed": 2
+  },
+  "grasshopper": {
+    "seed": 1
+  },
+  "rhinobeetle": {
+    "fullPrompt": "把這張照片裡的動物改畫成兒童圖卡用的扁平向量圖示，全部由沒有邊框的平塗色塊拼成，畫風像 Google Noto 表情符號的動物：保持照片中的姿勢、身體比例與輪廓，只把形狀修得圓潤簡化；眼睛畫成黑色圓點帶一個小白色高光；用乾淨俐落的平塗色塊和少量柔和漸層，邊緣銳利清楚，輪廓只由填色本身構成、外圍不加線，不畫毛髮或羽毛紋理。保留這種動物的花紋與顏色。整隻動物完整地放在畫面中央，背景是一片純白，沒有地面、沒有陰影、沒有文字。這是一隻公的獨角仙：深紅褐色、亮亮的硬殼，頭上有一根很長、往上彎、末端分叉的大角。",
+    "seed": 2
+  },
+  "stagbeetle": {
+    "seed": 2
+  },
+  "stickinsect": {
+    "seed": 1
+  },
+  "moth": {
+    "seed": 2
+  },
+  "chameleon": {
+    "seed": 1
+  },
+  "gecko": {
+    "seed": 1
+  },
+  "iguana": {
+    "seed": 2
+  },
+  "toad": {
+    "seed": 1
+  },
+  "newt": {
+    "seed": 1
+  },
+  "komodo": {
+    "seed": 4
+  },
+  "spoonbill": {
+    "seed": 3
+  },
+  "crane": {
+    "seed": 1
+  },
+  "egret": {
+    "seed": 2
+  },
+  "puffin": {
+    "seed": 2
+  },
+  "guineapig": {
+    "seed": 4
+  },
+  "ferret": {
+    "seed": 5,
+    "prompt": "這是一隻白色的雪貂。只畫雪貂本身，不要畫葉子、植物或牆。"
+  },
+  "koi": {
+    "seed": 2
+  },
+  "quail": {
+    "seed": 1
+  },
+  "jaguar": {
+    "seed": 4
+  },
+  "snowleopard": {
+    "seed": 2
+  },
+  "tapir": {
+    "seed": 3
+  },
+  "okapi": {
+    "seed": 3
+  },
+  "warthog": {
+    "seed": 4
+  },
+  "anteater": {
+    "seed": 2
+  },
+  "gibbon": {
+    "seed": 1
+  },
+  "baboon": {
+    "seed": 1
+  },
+  "wombat": {
+    "seed": 2
+  },
+  "fennec": {
+    "seed": 1
+  },
+  "serow": {
+    "seed": 1
+  },
+  "muntjac": {
+    "seed": 2
+  },
+  "flyingsquirrel": {
+    "seed": 1
+  },
+  "hammerhead": {
+    "prompt": "這是一隻從正側面看的雙髻鯊：頭部往左右延伸成扁平的槌子形，臉上只畫一隻眼睛，長在槌子靠近我們這一端。",
+    "seed": 4
+  },
+  "mantaray": {
+    "seed": 1
+  },
+  "flyingfish": {
+    "seed": 1
+  },
+  "tuna": {
+    "seed": 3
+  },
+  "mantisshrimp": {
+    "seed": 2,
+    "prompt": "這是一隻螳螂蝦：身體是鮮豔的綠色，頭部和腳有紅、藍、橘色，眼睛長在短柄上。只畫螳螂蝦本身。"
+  },
+  "seadragon": {
+    "seed": 1
+  },
+  "kiwi": {
+    "seed": 2
+  },
+  "emu": {
+    "seed": 4
+  },
+  "vulture": {
+    "seed": 1
+  },
+  "falcon": {
+    "seed": 1
+  },
+  "magpie": {
+    "seed": 1
+  },
+  "bulbul": {
+    "seed": 2
+  },
+  "nightheron": {
+    "seed": 4
+  },
+  "cockatoo": {
+    "seed": 3
+  },
+  "centipede": {
+    "seed": 1
+  },
+  "millipede": {
+    "seed": 1
+  },
+  "dungbeetle": {
+    "seed": 1
+  },
+  "hornet": {
+    "seed": 1
+  },
+  "waterstrider": {
+    "wholePhoto": true,
+    "prompt": "這是一隻站在水面上的水黽：細長的紅褐色身體，前腳短，中腳和後腳非常細長、向四周張開。只畫水黽本身，不要畫水面、水窩或倒影。",
+    "seed": 1
+  },
+  "turtle": {
+    "seed": 2
+  },
+  "cobra": {
+    "seed": 1
+  },
+  "python": {
+    "seed": 1
+  },
+  "treefrog": {
+    "seed": 2
+  },
+  "dartfrog": {
+    "seed": 1
+  },
+  "frilledlizard": {
+    "seed": 1
+  },
+  "silkworm": {
+    "seed": 2,
+    "prompt": "這是一隻蠶寶寶：全身乳白色，身體圓滾滾、一節一節，頭小小的。只畫蠶寶寶本身，不要畫葉子。"
+  }
+}

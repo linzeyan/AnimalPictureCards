@@ -5,7 +5,9 @@
 
   Animals/Resources/Icons/<code points>.png   Noto Emoji 2D, 512² RGBA
   Animals/Resources/Icons/<id>.png            animals with no emoji: tools/icons/<id>.svg,
-                                              drawn for this app in Noto's style
+                                              drawn for this app in Noto's style, or
+                                              tools/icons/<id>.png, redrawn from the
+                                              animal's photo by tools/stylize_icons.py
   Animals/Resources/Icons/roar.png            BUTTONS, drawn the same way, on the call switch
   Animals/Resources/Icons/<flag code points>.png  FLAGS, Noto's waved flags (public domain),
                                               on the language switches
@@ -64,9 +66,9 @@ def main() -> int:
     animals = json.loads(CATALOG.read_text(encoding="utf-8"))
     emoji = [a["emoji"] for a in animals if a["emoji"]]
     drawn = [a["id"] for a in animals if not a["emoji"]]
-    missing = [i for i in drawn if not (DRAWN / f"{i}.svg").exists()]
+    missing = [i for i in drawn if not (DRAWN / f"{i}.svg").exists() and not (DRAWN / f"{i}.png").exists()]
     if missing:
-        print(f"no emoji and no tools/icons/<id>.svg: {' '.join(missing)}", file=sys.stderr)
+        print(f"no emoji and no tools/icons/<id>.svg or .png: {' '.join(missing)}", file=sys.stderr)
         return 1
     upstream = {e: f"2D/png/{SIZE}/emoji_u{'_'.join(code_points(e))}.png" for e in emoji}
     with ThreadPoolExecutor(8) as pool:
@@ -85,6 +87,9 @@ def main() -> int:
         subprocess.run(["rsvg-convert", "-w", str(SIZE), "-h", str(SIZE), "-a", "-o",
                         str(OUT / f"{'-'.join(code_points(flag))}.png")], input=svg, check=True)
     for i in drawn + BUTTONS:
+        if (DRAWN / f"{i}.png").exists():
+            shutil.copyfile(DRAWN / f"{i}.png", OUT / f"{i}.png")
+            continue
         subprocess.run(["rsvg-convert", "-w", str(SIZE), "-h", str(SIZE), "-o", str(OUT / f"{i}.png"),
                         str(DRAWN / f"{i}.svg")], check=True)
     (OUT / "LICENSE").write_bytes(fetch("LICENSE"))

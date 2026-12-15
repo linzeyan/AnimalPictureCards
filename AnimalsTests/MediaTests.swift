@@ -27,14 +27,19 @@ final class MediaTests: XCTestCase {
         XCTAssertEqual(Set(credits.map(\.id)).subtracting(animals.map(\.id)), [], "credits for unknown animals")
     }
 
-    /// Only licences that allow any use with attribution: no NC (it would bar a paid
-    /// version), no ND, no GFDL-only (its full text would have to ship).
+    /// Only licences that allow publishing in an App Store app (guideline 5.2.1) with
+    /// attribution: no NC, no ND (the clip is cut and normalised, an adaptation), no
+    /// GFDL-only (its full text would have to ship), no BBC RemArc (personal, educational
+    /// and research use only). Sounds may also be Mixkit's, which allows use inside apps.
     func testEveryLicenceIsFreeAndAttributed() throws {
-        let allowed = try NSRegularExpression(pattern: #"^(CC0( 1\.0)?|Public domain|CC BY(-SA)? [1-4]\.\d?( [a-z-]+)?)$"#)
+        let photo = try NSRegularExpression(pattern: #"^(CC0( 1\.0)?|Public domain|CC BY(-SA)? [1-4]\.\d?( [a-z-]+)?)$"#)
+        let sound = try NSRegularExpression(pattern: #"^(CC0( 1\.0)?|Public domain|CC BY(-SA)? [1-4]\.\d?( [a-z-]+)?|Mixkit Sound Effects Free License)$"#)
         for credit in credits {
             let range = NSRange(credit.license.startIndex..., in: credit.license)
+            let allowed = credit.kind == .photo ? photo : sound
             XCTAssertNotNil(allowed.firstMatch(in: credit.license, range: range), "\(credit.id) \(credit.kind): \(credit.license)")
-            XCTAssertTrue(credit.source.hasPrefix("https://commons.wikimedia.org/"), "\(credit.id): \(credit.source)")
+            let host = credit.kind == .photo ? "https://commons.wikimedia.org/" : "https://"
+            XCTAssertTrue(credit.source.hasPrefix(host), "\(credit.id): \(credit.source)")
             if credit.license.hasPrefix("CC BY") {
                 XCTAssertFalse(credit.author.isEmpty, "\(credit.id) \(credit.kind): CC BY needs the author")
                 XCTAssertFalse(credit.licenseUrl.isEmpty, "\(credit.id) \(credit.kind): CC BY needs the licence link")

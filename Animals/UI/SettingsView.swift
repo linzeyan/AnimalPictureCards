@@ -46,7 +46,7 @@ struct SettingsView: View {
                     }
                     .accessibilityIdentifier("credits")
                 } footer: {
-                    Text("照片與叫聲來自 Wikimedia Commons，皆為公有領域或 CC 授權。")
+                    Text("照片來自 Wikimedia Commons；叫聲來自 Wikimedia Commons、Freesound、archive.org 等。作者與授權逐一列在上面。")
                 }
             }
             .listStyle(.insetGrouped)

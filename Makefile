@@ -33,7 +33,7 @@ ARCHIVE   := $(DERIVED)/$(SCHEME).xcarchive
 EXPORT    := $(DERIVED)/export
 
 .DEFAULT_GOAL := help
-.PHONY: help setup generate icons media media-review icon build test test-ui screenshots run device check release archive ipa open clean
+.PHONY: help setup generate icons stylize-icons media media-review icon build test test-ui screenshots run device check release archive ipa open clean
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -47,6 +47,9 @@ generate: ## Regenerate Animals.xcodeproj from project.yml
 
 icons: ## Fetch the grid icons (Noto Emoji, OFL) listed in animals.json
 	uv run tools/fetch_icons.py
+
+stylize-icons: ## Redraw the photo-based grid icons with the local image model (slow; run make media first, make icons after)
+	uv run tools/stylize_icons.py
 
 media: ## Fetch photos and sounds pinned in tools/media_sources.json (needs ffmpeg)
 	uv run tools/media.py fetch

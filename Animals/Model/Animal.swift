@@ -28,7 +28,7 @@ struct Animal: Codable, Identifiable, Hashable, Sendable {
     let ko: String
     /// Only used to derive the icon file name; the app never draws system emoji. Nil
     /// for an animal Unicode has no emoji for: its icon is drawn for this app
-    /// (tools/icons/<id>.svg).
+    /// (tools/icons/<id>.svg, or <id>.png redrawn from its photo).
     let emoji: String?
 
     /// Same rule as tools/fetch_icons.py: code points in hex, VS16 dropped, joined by

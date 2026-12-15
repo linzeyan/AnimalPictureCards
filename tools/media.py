@@ -2,17 +2,23 @@
 # requires-python = ">=3.11"
 # dependencies = ["pillow", "numpy"]
 # ///
-"""Fetch the real photos and animal sounds from Wikimedia Commons into the bundle.
+"""Fetch the real photos (Wikimedia Commons) and animal sounds into the bundle.
 
   Animals/Resources/Photos/<id>.jpg    longest edge PHOTO_EDGE px
   Animals/Resources/Sounds/<id>.m4a    the loudest CLIP seconds, loudness-normalised
   Animals/Resources/credits.json       author, licence and source of every file above
 
-tools/media_sources.json pins one Commons file per animal; this script never picks
-files itself, so a rerun produces the same app. Every file's licence is read from
-Commons at fetch time and must be in ALLOWED: CC0, public domain, CC BY or CC BY-SA.
-NC and ND are refused (they would bar a paid version), and so is GFDL-only (its full
-text would have to ship with every image).
+tools/media_sources.json pins one file per animal; this script never picks files
+itself, so a rerun produces the same app. A photo, and a sound given as a plain file
+name, is a Commons file whose licence is read from Commons at fetch time. A sound given
+as an object comes from elsewhere (Freesound, xeno-canto, Mixkit, archive.org) and
+carries its own url, page, title, author and licence.
+Photos must be in ALLOWED: CC0, public domain, CC BY or CC BY-SA; GFDL-only is refused
+(its full text would have to ship with every image). Sounds may also be under Mixkit's
+licence, which allows use inside apps. Refused for both: NC and the BBC's RemArc
+(personal, educational and research use only; an App Store app needs a licence to
+publish, guideline 5.2.1), and ND (the clip is cut and loudness-normalised, an
+adaptation).
 
 Sounds: Commons recordings run from 1 s to minutes, with silence and handling noise.
 The clip kept is the CLIP-second window with the most energy, unless the source pins
@@ -57,6 +63,8 @@ API = "https://commons.wikimedia.org/w/api.php"
 # Wikimedia asks automated clients for a descriptive User-Agent.
 UA = {"User-Agent": "AnimalsAppAssetFetcher/1.0 (offline children's picture-card app)"}
 ALLOWED = re.compile(r"^(CC0( 1\.0)?|Public domain|CC BY(-SA)? [1-4]\.\d?( [a-z-]+)?)$")
+SOUND_ALLOWED = re.compile(r"^(CC0( 1\.0)?|Public domain|CC BY(-SA)? [1-4]\.\d?( [a-z-]+)?"
+                           r"|Mixkit Sound Effects Free License)$")
 PHOTO_EDGE = 1600
 CLIP = 3.0
 RATE = 22050
@@ -157,9 +165,14 @@ def fetch() -> int:
         print(f"media_sources.json and animals.json disagree: {sorted(set(ids) ^ set(sources))}", file=sys.stderr)
         return 1
     photos = file_info([title(s["photo"]) for s in sources.values()], PHOTO_EDGE)
-    sounds = file_info([title(s["sound"]) for s in sources.values() if "sound" in s], None)
-    refused = [f"{n}: {i['license'] or 'no licence'}" for n, i in {**photos, **sounds}.items()
-               if not ALLOWED.match(i["license"])]
+    sounds = file_info([title(s["sound"]) for s in sources.values() if isinstance(s.get("sound"), str)], None)
+    for s in sources.values():
+        if isinstance(s.get("sound"), dict):
+            d = s["sound"]
+            sounds[d["url"]] = {"url": d["url"], "page": d["page"], "license": d["license"],
+                                  "licenseUrl": d.get("licenseUrl", ""), "author": d.get("author", "")}
+    refused = [f"{n}: {i['license'] or 'no licence'}" for n, i in photos.items() if not ALLOWED.match(i["license"])]
+    refused += [f"{n}: {i['license'] or 'no licence'}" for n, i in sounds.items() if not SOUND_ALLOWED.match(i["license"])]
     if refused:
         print("licence not allowed:\n  " + "\n  ".join(refused), file=sys.stderr)
         return 1
@@ -174,11 +187,13 @@ def fetch() -> int:
         p = photos[title(source["photo"])]
         photo(download(p["thumb"]), PHOTOS / f"{animal}.jpg")
         credits.append(credit(animal, "photo", source["photo"], p, source.get("photoAuthor")))
+        s = None
         if "sound" in source:
-            s = sounds[title(source["sound"])]
+            pinned = source["sound"]
+            name, s = (pinned, sounds[title(pinned)]) if isinstance(pinned, str) else (pinned["title"], sounds[pinned["url"]])
             sound(download(s["url"]), SOUNDS / f"{animal}.m4a", source.get("start"), source.get("length"))
-            credits.append(credit(animal, "sound", source["sound"], s, source.get("soundAuthor")))
-        print(f"{animal:13} photo {p['license']:16} sound {sounds[title(source['sound'])]['license'] if 'sound' in source else '-'}", flush=True)
+            credits.append(credit(animal, "sound", name, s, source.get("soundAuthor")))
+        print(f"{animal:13} photo {p['license']:16} sound {s['license'] if s else '-'}", flush=True)
     CREDITS.write_text(json.dumps(credits, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{len(ids)} photos, {sum('sound' in s for s in sources.values())} sounds → {CREDITS.relative_to(ROOT)}")
     return 0
@@ -192,7 +207,9 @@ def credit(animal: str, kind: str, name: str, info: dict, author: str | None) ->
 
 
 def review() -> int:
-    """A page to look at every photo and listen to every sound in one place."""
+    """A page to look at every photo and listen to every sound in one place. Each sound
+    has a 「聽不出來」 box: a call a grown-up can't place teaches a child nothing, so the
+    ticked ids, copied with the button, are the sounds to drop from media_sources.json."""
     animals = json.loads(CATALOG.read_text(encoding="utf-8"))
     credits = json.loads(CREDITS.read_text(encoding="utf-8"))
     by = {(c["id"], c["kind"]): c for c in credits}
@@ -200,13 +217,21 @@ def review() -> int:
     for a in animals:
         p, s = by.get((a["id"], "photo")), by.get((a["id"], "sound"))
         audio = (f'<audio controls preload="none" src="{(SOUNDS / (a["id"] + ".m4a")).as_uri()}"></audio>'
+                 f'<label><input type="checkbox" value="{a["id"]}"> 聽不出來</label>'
                  f'<small>{html.escape(s["title"])}<br>{html.escape(s["license"])}</small>') if s else "<small>（無叫聲）</small>"
         rows.append(f'<div class="c"><img src="{(PHOTOS / (a["id"] + ".jpg")).as_uri()}"><b>{a["zh"]} {a["en"]}</b>'
                     f'<small>{html.escape(p["author"])} · {html.escape(p["license"])}</small>{audio}</div>')
     page = ("<!doctype html><meta charset=utf-8><title>Animals media review</title><style>"
-            "body{font:14px -apple-system;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;padding:16px}"
+            "body{font:14px -apple-system;padding:16px}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}"
             ".c{display:flex;flex-direction:column;gap:4px}img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}"
-            "audio{width:100%}</style>" + "".join(rows))
+            "audio{width:100%}header{position:sticky;top:0;background:#fff;padding:8px 0;z-index:1}</style>"
+            "<header><button id=copy>複製勾選的 id</button> <span id=n></span></header><main>" + "".join(rows) + "</main>"
+            "<script>const boxes=[...document.querySelectorAll('input[type=checkbox]')];"
+            "const count=()=>n.textContent=boxes.filter(b=>b.checked).length+' 個';"
+            "boxes.forEach(b=>b.onchange=count);count();"
+            "copy.onclick=()=>navigator.clipboard.writeText(JSON.stringify(boxes.filter(b=>b.checked).map(b=>b.value)));"
+            "document.addEventListener('play',e=>document.querySelectorAll('audio').forEach(x=>x!==e.target&&x.pause()),true);"
+            "</script>")
     out = ROOT / "build" / "media-review.html"
     out.parent.mkdir(exist_ok=True)
     out.write_text(page, encoding="utf-8")
