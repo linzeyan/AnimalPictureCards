@@ -1,4 +1,5 @@
 import SwiftUI
+import ImageIO
 import UIKit
 
 /// The grid icon from Resources/Icons. Decoded once per animal: the grid re-renders
@@ -30,13 +31,21 @@ struct IconImage: View {
 
 @MainActor
 private enum IconCache {
+    private static let maxPixelSize = 192
     private static var images: [String: UIImage] = [:]
 
     static func image(named fileName: String) -> UIImage? {
         if let cached = images[fileName] { return cached }
-        guard let url = Catalog.iconURL(named: fileName), let image = UIImage(contentsOfFile: url.path) else {
-            return nil
-        }
+        let options = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceThumbnailMaxPixelSize: maxPixelSize,
+            kCGImageSourceShouldCacheImmediately: true,
+        ] as CFDictionary
+        guard let url = Catalog.iconURL(named: fileName),
+              let source = CGImageSourceCreateWithURL(url as CFURL, nil),
+              let thumbnail = CGImageSourceCreateThumbnailAtIndex(source, 0, options)
+        else { return nil }
+        let image = UIImage(cgImage: thumbnail)
         images[fileName] = image
         return image
     }

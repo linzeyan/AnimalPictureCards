@@ -2,6 +2,7 @@
 #
 #   make test     unit tests on the simulator
 #   make test-ui  UI flow on the simulator; screenshots land in build/ui-shots/named
+#   make test-stress  every feature under load; memory and CPU per phase in build/stress/
 #   make run      build, install and launch on the simulator
 #   make device   Release build installed on the iPad mini 4 over USB
 #   make check    everything that gates a release; run before push or tag
@@ -33,7 +34,7 @@ ARCHIVE   := $(DERIVED)/$(SCHEME).xcarchive
 EXPORT    := $(DERIVED)/export
 
 .DEFAULT_GOAL := help
-.PHONY: help setup generate icons stylize-icons media media-review icon build test test-ui screenshots run device check release archive ipa open clean
+.PHONY: help setup generate icons stylize-icons media media-review icon build test test-ui test-stress screenshots run device check release archive ipa open clean
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -75,11 +76,14 @@ test-ui: generate ## Run the UI flow and export its screenshots to build/ui-shot
 	@# Screenshots are exported even when a step fails: they show where it went wrong.
 	xcodebuild test -project $(PROJECT) -scheme $(SCHEME) -derivedDataPath $(DERIVED) \
 		-destination '$(DESTINATION)' -only-testing:AnimalsUITests \
-		-skip-testing:AnimalsUITests/StoreScreenshots \
+		-skip-testing:AnimalsUITests/StoreScreenshots -skip-testing:AnimalsUITests/StressUITests \
 		-resultBundlePath $(UI_RESULT); status=$$?; \
 	xcrun xcresulttool export attachments --path $(UI_RESULT) --output-path $(UI_SHOTS); \
 	python3 -I tools/name_shots.py $(UI_SHOTS); \
 	exit $$status
+
+test-stress: ## Stress every feature on the simulator; memory and CPU per phase → build/stress/<time>/summary.txt
+	python3 -I docs/scripts/stress.py
 
 # The status bar shows at run time despite UIStatusBarHidden, so it is pinned to
 # Apple's 9:41 and a full battery. ASC refuses screenshots with an alpha channel.

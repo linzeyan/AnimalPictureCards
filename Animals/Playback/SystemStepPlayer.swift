@@ -11,6 +11,7 @@ final class SystemStepPlayer: NSObject, StepPlaying {
     /// reports didCancel later; without this check that late callback would end the
     /// next animal's step the moment it starts.
     private var pendingSource: ObjectIdentifier?
+    private var voices: [String: AVSpeechSynthesisVoice] = [:]
     private let bundle: Bundle
 
     init(bundle: Bundle = .main) {
@@ -72,11 +73,18 @@ final class SystemStepPlayer: NSObject, StepPlaying {
     private func speak(_ text: String, language: String) {
         try? AVAudioSession.sharedInstance().setActive(true)
         let utterance = AVSpeechUtterance(string: text)
-        utterance.voice = AVSpeechSynthesisVoice(language: language)
+        utterance.voice = voice(for: language)
         // A little slower than adult speech, for children still learning the word.
         utterance.rate = AVSpeechUtteranceDefaultSpeechRate * 0.85
         pendingSource = ObjectIdentifier(utterance)
         synthesizer.speak(utterance)
+    }
+
+    private func voice(for language: String) -> AVSpeechSynthesisVoice? {
+        if let cached = voices[language] { return cached }
+        let voice = AVSpeechSynthesisVoice(language: language)
+        voices[language] = voice
+        return voice
     }
 
     private func finishPending() {
