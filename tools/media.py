@@ -11,7 +11,8 @@
 tools/media_sources.json pins one file per animal; this script never picks files
 itself, so a rerun produces the same app. A photo, and a sound given as a plain file
 name, is a Commons file whose licence is read from Commons at fetch time. A sound given
-as an object comes from elsewhere (Freesound, xeno-canto, Mixkit, archive.org) and
+as an object comes from elsewhere (Freesound, xeno-canto, Mixkit, archive.org,
+SoundBible) and
 carries its own url, page, title, author and licence.
 Photos must be in ALLOWED: CC0, public domain, CC BY or CC BY-SA; GFDL-only is refused
 (its full text would have to ship with every image). Sounds may also be under Mixkit's

@@ -288,6 +288,15 @@
   "source": "https://commons.wikimedia.org/wiki/File:Greylag_Goose_-_St_James%27s_Park,_London_-_Nov_2006.jpg"
  },
  {
+  "id": "goose",
+  "kind": "sound",
+  "title": "Geese Honking",
+  "author": "U.S. Fish and Wildlife Service",
+  "license": "Public domain",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "source": "https://soundbible.com/235-Geese-Honking.html"
+ },
+ {
   "id": "goldfish",
   "kind": "photo",
   "title": "Carassius wild golden fish 2013 G1.jpg",
@@ -846,6 +855,15 @@
   "source": "https://commons.wikimedia.org/wiki/File:Hiena_manchada_(Crocuta_crocuta),_parque_nacional_de_Tarangire,_Tanzania,_2024-05-25,_DD_26.jpg"
  },
  {
+  "id": "hyena",
+  "kind": "sound",
+  "title": "Hyena Laughing",
+  "author": "Daniel Simion",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "source": "https://soundbible.com/2191-Hyena-Laughing.html"
+ },
+ {
   "id": "meerkat",
   "kind": "photo",
   "title": "112 Meerkat standing in the Kalahari Desert of Namibia Photo by Giles Laurent.jpg",
@@ -1222,6 +1240,15 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Common_seal_(Phoca_vitulina)_2.jpg"
+ },
+ {
+  "id": "seal",
+  "kind": "sound",
+  "title": "Seal Call Zoo",
+  "author": "Mike Koenig",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "source": "https://soundbible.com/142-Seal-Call-Zoo.html"
  },
  {
   "id": "penguin",
@@ -1737,6 +1764,15 @@
   "source": "https://commons.wikimedia.org/wiki/File:Rufous-tailed_Hummingbird_(54567044907).jpg"
  },
  {
+  "id": "hummingbird",
+  "kind": "sound",
+  "title": "Hummingbird",
+  "author": "U.S. National Park Service",
+  "license": "Public domain",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "source": "https://soundbible.com/940-Hummingbird.html"
+ },
+ {
   "id": "woodpecker",
   "kind": "photo",
   "title": "Great spotted woodpecker (Dendrocopos major) female Drenthe 3.jpg",
@@ -1978,6 +2014,15 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Falco_peregrinus_-_01.jpg"
+ },
+ {
+  "id": "falcon",
+  "kind": "sound",
+  "title": "Falcon",
+  "author": "Mark Mattingly",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "source": "https://soundbible.com/1974-Falcon.html"
  },
  {
   "id": "magpie",
@@ -2248,6 +2293,15 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Garden_locust_(Acanthacris_ruficornis).jpg"
+ },
+ {
+  "id": "grasshopper",
+  "kind": "sound",
+  "title": "Grasshopper",
+  "author": "U.S. National Park Service",
+  "license": "Public domain",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "source": "https://soundbible.com/927-Grasshopper.html"
  },
  {
   "id": "rhinobeetle",
